@@ -1,0 +1,6 @@
+{
+  "name": "Valle Escondido",
+  "description": "Ecoparque Valle Escondido - Immersive nature and adventure park website with interactive bookings, attractions and tickets explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
