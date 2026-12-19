@@ -109,8 +109,8 @@ export const INGRESOS: Producto[] = [
     id: 'ingreso-general',
     nombre: 'Pasaporte general',
     precio: 35,
-    etiquetaPrecio: 'por persona',
-    detalle: ['Para adultos y para niños de 5 a 12 años', 'Acceso a piscinas', 'Áreas verdes y zonas de descanso'],
+    etiquetaPrecio: 'por persona · adultos y niños',
+    detalle: ['Niños de 5 a 12 años y adultos', 'Acceso a piscinas', 'Áreas verdes y zonas de descanso'],
     payUrl: '',
   },
   {
@@ -274,6 +274,9 @@ export const MENU = {
 };
 
 // ---------------- Pagos y reservas ----------------
+/** Verdadero cuando al menos un producto ya tiene enlace de pago. */
+export const HAY_PAGO_EN_LINEA = [...INGRESOS, ...AVENTURA, ...HOSPEDAJE].some((p) => p.payUrl);
+
 export const PAGOS = {
   anticipo: '50%',
   requisitos: ['Comprobante de pago', 'Copia del DPI del titular'],
@@ -283,6 +286,7 @@ export const PAGOS = {
   ],
   // TODO: agregar nombre de la cuenta (titular) y tipo (monetaria / ahorro).
   tarjeta: 'Tarjeta de crédito / Visa Link, sin recargo.',
+  tarjetaPronto: 'El pago con tarjeta estará disponible pronto.',
 };
 
 export const NORMAS = [
@@ -299,8 +303,8 @@ export const FAQ = [
   { p: '¿Cuál es el horario?', r: 'Abrimos todos los días de 9:30 a.m. a 6:30 p.m.' },
   { p: '¿Puedo llevar mi comida?', r: 'Sí, con un recargo de Q15 por persona (la entrada queda en Q50). Puedes traer tu churrasquera o alquilar una por Q35. No se permiten bebidas.' },
   { p: '¿Aceptan mascotas?', r: 'Sí, solo de raza pequeña y con correa, con un cargo de Q15.' },
-  { p: '¿Cómo reservo hospedaje o camping?', r: 'Escríbenos por WhatsApp o usa el enlace de pago. Se confirma con el 50% de anticipo, comprobante de pago y copia del DPI del titular.' },
-  { p: '¿Cómo puedo pagar?', r: 'Por transferencia o depósito (Banrural o BI) o con tarjeta mediante enlace de pago, sin recargo.' },
+  { p: '¿Cómo reservo hospedaje o camping?', r: (HAY_PAGO_EN_LINEA ? 'Escríbenos por WhatsApp o usa el enlace de pago. ' : 'Escríbenos por WhatsApp. ') + 'Se confirma con el 50% de anticipo, comprobante de pago y copia del DPI del titular.' },
+  { p: '¿Cómo puedo pagar?', r: HAY_PAGO_EN_LINEA ? 'Por transferencia o depósito (Banrural o BI) o con tarjeta mediante enlace de pago, sin recargo.' : 'Por transferencia o depósito (Banrural o BI). El pago con tarjeta estará disponible pronto.' },
   { p: '¿Hacen eventos y team building?', r: 'Sí. Los go karts y el gotcha son ideales para equipos de trabajo. Cotiza por WhatsApp.' },
 ];
 

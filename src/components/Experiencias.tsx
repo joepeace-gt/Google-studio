@@ -36,7 +36,7 @@ export default function Experiencias() {
               loading="lazy"
               className="absolute inset-0 -z-10 size-full object-cover"
             />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bosque via-bosque/50 to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bosque via-bosque/80 to-bosque/10" />
             <div className="flex h-full flex-col justify-end p-6">
               <h3 className="text-3xl">{e.titulo}</h3>
               <p className="mt-1 max-w-sm text-white/95">{e.texto}</p>

@@ -1,10 +1,25 @@
-import React, { useState } from 'react';
-import { Clock, MapPin, Ticket } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Clock, MapPin, Pause, Play, Ticket } from 'lucide-react';
 import { IMG, VIDEO } from '../data';
 import { Button } from './ui';
 
 export default function Hero() {
   const [videoOk, setVideoOk] = useState(true);
+  // Con "reducir movimiento" no se reproduce el video de fondo: queda la foto.
+  const [reduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const toggle = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play();
+      setPlaying(true);
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  };
   const poster = VIDEO.poster || IMG.piscinas;
   return (
     <section id="inicio" className="on-dark relative flex min-h-[85svh] items-end overflow-hidden bg-bosque text-white">
@@ -14,8 +29,9 @@ export default function Hero() {
         fetchPriority="high"
         className="absolute inset-0 size-full object-cover object-[50%_35%]"
       />
-      {videoOk && (
+      {videoOk && !reduce && (
         <video
+          ref={videoRef}
           className="absolute inset-0 size-full object-cover object-[50%_35%]"
           autoPlay
           muted
@@ -30,6 +46,16 @@ export default function Hero() {
         </video>
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-bosque via-bosque/60 to-bosque/10" />
+      {videoOk && !reduce && (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={playing ? 'Pausar el video de fondo' : 'Reproducir el video de fondo'}
+          className="press absolute right-4 top-20 z-10 grid size-11 place-items-center rounded-full bg-bosque/70 text-white hover:bg-bosque md:right-6"
+        >
+          {playing ? <Pause aria-hidden className="size-5" /> : <Play aria-hidden className="size-5" />}
+        </button>
+      )}
 
       <div className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-32 md:pb-20">
         <h1 className="rise max-w-4xl text-5xl leading-[1.02] md:text-7xl" style={{ '--i': 0 } as React.CSSProperties}>

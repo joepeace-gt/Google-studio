@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, CreditCard } from 'lucide-react';
-import { HOSPEDAJE, IMG, INFO, PAGOS, q, whatsappUrl } from '../data';
+import { HAY_PAGO_EN_LINEA, HOSPEDAJE, IMG, INFO, PAGOS, q, whatsappUrl } from '../data';
 import { Button, SectionTitle } from './ui';
 
 export default function Hospedaje() {
@@ -58,9 +58,9 @@ export default function Hospedaje() {
             <div>
               <h3 className="mb-3 text-2xl">Cómo reservar</h3>
               <ol className="list-decimal space-y-2 pl-5">
-                <li>Elige alojamiento y escríbenos, o paga en línea.</li>
+                <li>{HAY_PAGO_EN_LINEA ? 'Elige alojamiento y escríbenos, o paga en línea.' : 'Elige alojamiento y escríbenos por WhatsApp.'}</li>
                 <li>Confirma con el anticipo del {PAGOS.anticipo}.</li>
-                <li>Envía {PAGOS.requisitos.join(' y ').toLowerCase()}.</li>
+                <li>Envía {PAGOS.requisitos.map((r) => r.charAt(0).toLowerCase() + r.slice(1)).join(' y ')}.</li>
               </ol>
             </div>
             <div>
@@ -75,7 +75,7 @@ export default function Hospedaje() {
               </ul>
               <p className="mt-3 flex items-start gap-2 text-sm text-suave">
                 <CreditCard aria-hidden className="mt-0.5 size-4 shrink-0" />
-                {PAGOS.tarjeta}
+                {HAY_PAGO_EN_LINEA ? PAGOS.tarjeta : PAGOS.tarjetaPronto}
               </p>
             </div>
           </div>

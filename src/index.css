@@ -65,23 +65,24 @@ a, button { touch-action: manipulation; }
   to { opacity: 1; transform: translateY(0); }
 }
 .rise {
-  animation: rise 600ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 90ms);
+  animation: rise 500ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
 }
 
 /* Acordeón: altura animada sin medir en JS */
 .acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms var(--ease-out); }
 .acc[data-open="true"] { grid-template-rows: 1fr; }
-.acc > div { overflow: hidden; }
+.acc > div { overflow: hidden; visibility: hidden; transition: visibility 0s 220ms; }
+.acc[data-open="true"] > div { visibility: visible; transition-delay: 0s; }
 
 /* Zoom suave de foto solo en dispositivos con cursor */
 @media (hover: hover) and (pointer: fine) {
-  .zoom img { transition: transform 400ms var(--ease-out); }
+  .zoom img { transition: transform 300ms var(--ease-out); }
   .zoom:hover img { transform: scale(1.04); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise { animation: none; }
-  .acc, .press, .zoom img { transition: none; }
+  .acc, .acc > div, .press, .zoom img { transition: none; }
 }

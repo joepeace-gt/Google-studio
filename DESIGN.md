@@ -127,5 +127,5 @@ Preguntas frecuentes con filas de al menos 56 px y apertura animada por altura d
 - No poner texto blanco sobre el naranja de relleno.
 - No usar mascota, emojis como iconos ni etiquetas sobre los títulos.
 - No inventar reglas, insignias, cifras ni testimonios.
-- No animar propiedades de diseño ni usar `transition: all`.
+- No animar propiedades de diseño ni usar `transition: all`. Única excepción: el acordeón de preguntas frecuentes (`.acc`) anima la altura de fila, en 220 ms.
 - No poner efectos de hover en pantallas táctiles.
