@@ -4,37 +4,45 @@ import { Button, SectionTitle } from './ui';
 
 export default function EcoFit() {
   return (
-    <section id="ecofit" className="py-20 bg-bosque text-white">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <p className="text-aventura font-semibold uppercase tracking-widest text-sm mb-2">Gimnasio</p>
-          <h2 className="text-4xl md:text-5xl">EcoFit Gym</h2>
-          <p className="mt-4 text-white/85 text-lg">
-            Un espacio integral de salud, deporte y recreación al aire libre, en armonía con el entorno natural.
-          </p>
+    <section id="ecofit" className="on-dark bg-bosque py-20 text-white">
+      <SectionTitle title="Gimnasio EcoFit" dark>
+        Salud, deporte y recreación al aire libre, junto a la naturaleza.
+      </SectionTitle>
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <img
+            src={IMG.gimnasio}
+            alt="Gimnasio EcoFit"
+            loading="lazy"
+            width={600}
+            height={600}
+            className="aspect-square w-full rounded-2xl bg-bosque-claro object-cover"
+          />
+          <Button
+            href={whatsappUrl('Hola, quiero información de los planes de EcoFit Gym.')}
+            className="mt-5 w-full"
+          >
+            Consultar planes por WhatsApp
+          </Button>
         </div>
-        <img src={IMG.gimnasio} alt="Gimnasio EcoFit" loading="lazy" className="w-full h-60 object-cover rounded-2xl mb-10 bg-bosque-claro" />
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
           {GYM.map((g) => (
-            <div key={g.grupo} className="bg-white/10 rounded-2xl p-6">
-              <h3 className="text-2xl mb-4 text-aventura">{g.grupo}</h3>
-              <ul className="divide-y divide-white/15">
+            <div key={g.grupo}>
+              <h3 className="mb-2 text-2xl text-aventura">{g.grupo}</h3>
+              <ul className="divide-y divide-white/20 border-y border-white/20">
                 {g.items.map((i) => (
-                  <li key={i.nombre} className="flex justify-between gap-4 py-2.5">
+                  <li key={i.nombre} className="flex items-baseline justify-between gap-4 py-2.5">
                     <span>
                       {i.nombre}
-                      {i.nota && <span className="block text-xs text-white/70">{i.nota}</span>}
+                      {i.nota && <span className="block text-sm text-white/80">{i.nota}</span>}
                     </span>
-                    <span className="font-semibold">{i.precio}</span>
+                    <span className="nums font-semibold">{i.precio}</span>
                   </li>
                 ))}
               </ul>
-              {g.nota && <p className="mt-3 text-xs text-white/70">{g.nota}</p>}
+              {g.nota && <p className="mt-2 text-sm text-white/80">{g.nota}</p>}
             </div>
           ))}
-        </div>
-        <div className="mt-8 text-center">
-          <Button href={whatsappUrl('Hola, quiero información de los planes de EcoFit Gym.')}>Consultar planes por WhatsApp</Button>
         </div>
       </div>
     </section>

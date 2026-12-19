@@ -1,53 +1,64 @@
 import React, { useState } from 'react';
-import { IMG, INFO, VIDEO } from '../data';
+import { Clock, MapPin, Ticket } from 'lucide-react';
+import { IMG, VIDEO } from '../data';
 import { Button } from './ui';
 
 export default function Hero() {
   const [videoOk, setVideoOk] = useState(true);
+  const poster = VIDEO.poster || IMG.piscinas;
   return (
-    <section id="inicio" className="relative min-h-[88vh] flex items-center text-white overflow-hidden bg-bosque">
-      <img src={VIDEO.poster || IMG.hero} alt="" className="absolute inset-0 w-full h-full object-cover" />
+    <section id="inicio" className="on-dark relative flex min-h-[85svh] items-end overflow-hidden bg-bosque text-white">
+      <img
+        src={poster}
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 size-full object-cover object-[50%_35%]"
+      />
       {videoOk && (
         <video
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 size-full object-cover object-[50%_35%]"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
-          poster={VIDEO.poster || IMG.hero}
-          onError={() => setVideoOk(false)}
+          poster={poster}
+          aria-hidden
         >
-          <source src={VIDEO.webm} type="video/webm" onError={() => undefined} />
+          <source src={VIDEO.webm} type="video/webm" />
           <source src={VIDEO.mp4} type="video/mp4" onError={() => setVideoOk(false)} />
         </video>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-bosque via-bosque/50 to-bosque/20" />
-      <div className="relative max-w-6xl mx-auto px-4 pt-24 pb-16">
-        <p className="inline-block rounded-full bg-white/15 px-4 py-1 text-sm mb-5">
-          📍 Huité, Zacapa · Abierto todos los días 9:30 a.m. – 6:30 p.m.
-        </p>
-        <h1 className="text-5xl md:text-7xl max-w-3xl leading-[1.05]">
-          No necesitas ir lejos para vivir la <span className="text-aventura">aventura</span>
+      <div className="absolute inset-0 bg-gradient-to-t from-bosque via-bosque/60 to-bosque/10" />
+
+      <div className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-32 md:pb-20">
+        <h1 className="rise max-w-4xl text-5xl leading-[1.02] md:text-7xl" style={{ '--i': 0 } as React.CSSProperties}>
+          Ecoparque <span className="text-aventura">Valle Escondido</span>
         </h1>
-        <p className="mt-5 text-xl max-w-2xl text-white/90">
-          Piscinas, go karts en la única pista de asfalto del oriente, gotcha, lanchitas, hospedaje y camping,
-          rodeado de naturaleza.
+        <p className="rise mt-5 max-w-2xl text-xl text-white/95" style={{ '--i': 1 } as React.CSSProperties}>
+          Piscinas, go karts, gotcha, lanchitas, hospedaje y camping en Huité, Zacapa.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href="#experiencias">Ver atracciones</Button>
-          <Button href="#tarifas" variant="ghost">
-            Comprar entradas
+        <div className="rise mt-8 flex flex-wrap gap-3" style={{ '--i': 2 } as React.CSSProperties}>
+          <Button href="#tarifas">Ver tarifas</Button>
+          <Button href="#visitanos" variant="ghost">
+            Cómo llegar
           </Button>
         </div>
-        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/85">
-          <li>Entrada desde Q35</li>
-          <li>Go karts desde Q25</li>
-          <li>Hospedaje desde Q525</li>
-          <li>Camping Q150 por persona</li>
+        <ul className="rise mt-10 flex flex-wrap gap-x-8 gap-y-3 text-base text-white" style={{ '--i': 3 } as React.CSSProperties}>
+          <li className="flex items-center gap-2">
+            <Clock aria-hidden className="size-5 text-aventura" />
+            Todos los días, 9:30 a.m. a 6:30 p.m.
+          </li>
+          <li className="flex items-center gap-2">
+            <Ticket aria-hidden className="size-5 text-aventura" />
+            Entrada Q35
+          </li>
+          <li className="flex items-center gap-2">
+            <MapPin aria-hidden className="size-5 text-aventura" />
+            Km. 141 ruta al Atlántico
+          </li>
         </ul>
       </div>
-      <span className="sr-only">{INFO.nombre}</span>
     </section>
   );
 }

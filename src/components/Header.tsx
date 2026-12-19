@@ -1,55 +1,68 @@
-import React, { useState } from 'react';
-import { INFO, whatsappUrl } from '../data';
+import React, { useEffect, useState } from 'react';
+import { Menu, MessageCircle, X } from 'lucide-react';
+import { whatsappUrl } from '../data';
 
 const LINKS = [
-  { href: '#experiencias', label: 'Atracciones' },
+  { href: '#atracciones', label: 'Atracciones' },
   { href: '#tarifas', label: 'Tarifas' },
   { href: '#hospedaje', label: 'Hospedaje' },
   { href: '#restaurante', label: 'Restaurante' },
-  { href: '#ecofit', label: 'EcoFit' },
-  { href: '#visitanos', label: 'Visítanos' },
+  { href: '#visitanos', label: 'Cómo llegar' },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-bosque/95 backdrop-blur text-white">
-      <div className="max-w-6xl mx-auto flex items-center justify-between px-4 h-16">
-        <a href="#inicio" className="font-display text-2xl leading-none">
+    <header className="fixed inset-x-0 top-0 z-50 bg-bosque text-white">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <a href="#inicio" className="font-display text-2xl leading-none py-3">
           Valle <span className="text-aventura">Escondido</span>
         </a>
-        <nav className="hidden lg:flex items-center gap-6 text-sm">
+        <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-aventura transition-colors">
+            <a key={l.href} href={l.href} className="rounded-full px-4 py-2.5 text-sm hover:bg-white/10">
               {l.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <a
             href={whatsappUrl('Hola, quisiera información del Ecoparque Valle Escondido.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex rounded-full bg-aventura px-5 py-2 text-sm font-semibold hover:bg-aventura-oscuro transition-colors"
+            className="press hidden min-h-11 items-center gap-2 rounded-full bg-aventura px-5 text-sm font-semibold text-bosque hover:bg-[#ffa03c] sm:inline-flex"
           >
-            WhatsApp {INFO.telefonoVisible}
+            <MessageCircle aria-hidden className="size-4" />
+            WhatsApp
           </a>
           <button
-            className="lg:hidden p-2"
-            aria-label="Abrir menú"
+            className="press grid size-11 place-items-center rounded-full hover:bg-white/10 lg:hidden"
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={open}
+            aria-controls="menu-movil"
             onClick={() => setOpen((o) => !o)}
           >
-            <span className="block w-6 h-0.5 bg-white mb-1.5" />
-            <span className="block w-6 h-0.5 bg-white mb-1.5" />
-            <span className="block w-6 h-0.5 bg-white" />
+            {open ? <X aria-hidden className="size-6" /> : <Menu aria-hidden className="size-6" />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="lg:hidden bg-bosque border-t border-white/10 px-4 py-3 flex flex-col gap-3">
+        <nav id="menu-movil" aria-label="Principal" className="border-t border-white/10 bg-bosque px-2 pb-3 lg:hidden">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-1">
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="flex min-h-12 items-center rounded-xl px-3 text-lg hover:bg-white/10"
+            >
               {l.label}
             </a>
           ))}

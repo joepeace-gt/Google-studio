@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Clock, MapPin, MessageCircle, Navigation, Phone, Plus } from 'lucide-react';
 import { FAQ, INFO, NORMAS, whatsappUrl } from '../data';
 import { Button, SectionTitle } from './ui';
 
@@ -6,66 +7,91 @@ export default function Visita() {
   const [abierta, setAbierta] = useState<number | null>(0);
   return (
     <>
-      <section id="saber" className="py-20 bg-crema">
-        <SectionTitle kicker="Antes de visitarnos" title="Lo que debes saber">
-          Para que tu visita sea perfecta y sin sorpresas.
-        </SectionTitle>
-        <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl p-6 shadow-[0_8px_25px_rgba(0,0,0,0.08)]">
-            <h3 className="text-2xl mb-3">Normas</h3>
-            <ul className="space-y-2 text-bosque/85">
+      <section id="saber" className="bg-crema py-20">
+        <SectionTitle title="Antes de visitarnos" />
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-2">
+          <div>
+            <h3 className="mb-3 text-2xl">Normas y recargos</h3>
+            <ul className="divide-y divide-bosque/15 border-y border-bosque/15">
               {NORMAS.map((n) => (
-                <li key={n} className="flex gap-2">
-                  <span className="text-aventura">•</span>
-                  <span>{n}</span>
+                <li key={n} className="py-3">
+                  {n}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="text-2xl mb-3">Preguntas frecuentes</h3>
-            <div className="space-y-2">
-              {FAQ.map((f, i) => (
-                <div key={f.p} className="bg-white rounded-xl shadow-sm">
-                  <button
-                    className="w-full text-left px-5 py-3 font-semibold flex justify-between gap-3"
-                    aria-expanded={abierta === i}
-                    onClick={() => setAbierta(abierta === i ? null : i)}
-                  >
-                    {f.p}
-                    <span aria-hidden>{abierta === i ? '−' : '+'}</span>
-                  </button>
-                  {abierta === i && <p className="px-5 pb-4 text-bosque/80">{f.r}</p>}
-                </div>
-              ))}
+            <h3 className="mb-3 text-2xl">Preguntas frecuentes</h3>
+            <div className="divide-y divide-bosque/15 border-y border-bosque/15">
+              {FAQ.map((f, i) => {
+                const open = abierta === i;
+                return (
+                  <div key={f.p}>
+                    <button
+                      className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left font-semibold"
+                      aria-expanded={open}
+                      aria-controls={`faq-${i}`}
+                      onClick={() => setAbierta(open ? null : i)}
+                    >
+                      {f.p}
+                      <Plus
+                        aria-hidden
+                        className="size-5 shrink-0 transition-transform duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
+                        style={{ transform: open ? 'rotate(45deg)' : 'none' }}
+                      />
+                    </button>
+                    <div id={`faq-${i}`} role="region" className="acc" data-open={open}>
+                      <div>
+                        <p className="pb-4 text-suave">{f.r}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      <section id="visitanos" className="py-20 bg-white">
-        <SectionTitle kicker="Visítanos" title="¿Cómo llegar?" />
-        <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
-          <div className="space-y-4 text-lg">
-            <p>📍 {INFO.ubicacion}</p>
-            <p>🕒 {INFO.horario}</p>
-            <p>📞 {INFO.telefonoVisible}</p>
-            <div className="flex flex-wrap gap-3 pt-2">
+      <section id="visitanos" className="bg-white py-20">
+        <SectionTitle title="Cómo llegar" />
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2">
+          <ul className="space-y-4 text-lg">
+            <li className="flex gap-3">
+              <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-aventura-texto" />
+              {INFO.ubicacion}
+            </li>
+            <li className="flex gap-3">
+              <Clock aria-hidden className="mt-1 size-5 shrink-0 text-aventura-texto" />
+              {INFO.horario}
+            </li>
+            <li className="flex gap-3">
+              <Phone aria-hidden className="mt-1 size-5 shrink-0 text-aventura-texto" />
+              {INFO.telefonoVisible}
+            </li>
+            <li className="flex flex-wrap gap-3 pt-2">
               <Button href={INFO.waze} variant="dark">
+                <Navigation aria-hidden className="size-4" />
                 Abrir en Waze
               </Button>
               <Button href={INFO.maps} variant="dark">
                 Google Maps
               </Button>
-              <Button href={whatsappUrl('Hola, quisiera información del Ecoparque Valle Escondido.')}>WhatsApp</Button>
-            </div>
-          </div>
-          <div className="rounded-2xl bg-crema p-8 text-center">
-            <h3 className="text-3xl mb-2">Eventos y team building</h3>
-            <p className="text-bosque/80 mb-5">
-              Go karts y gotcha para fomentar el trabajo en equipo. Cotiza tu convivio, cumpleaños o actividad empresarial.
+            </li>
+          </ul>
+          <div className="rounded-2xl bg-crema p-8">
+            <h3 className="text-3xl">Eventos y team building</h3>
+            <p className="mt-3 text-suave">
+              Los go karts y el gotcha sirven para actividades de equipo. Cotiza tu convivio, cumpleaños o actividad
+              empresarial.
             </p>
-            <Button href={whatsappUrl('Hola, quiero cotizar un evento o team building en Valle Escondido.')}>Cotizar evento</Button>
+            <Button
+              href={whatsappUrl('Hola, quiero cotizar un evento o team building en Valle Escondido.')}
+              className="mt-5"
+            >
+              <MessageCircle aria-hidden className="size-4" />
+              Cotizar por WhatsApp
+            </Button>
           </div>
         </div>
       </section>

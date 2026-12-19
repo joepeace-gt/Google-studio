@@ -50,29 +50,57 @@ export interface Producto {
   etiquetaPrecio?: string; // texto extra junto al precio
   detalle: string[]; // viñetas "incluye"
   nota?: string;
-  destacado?: string; // insignia
   /** Enlace de pago (Visa Link, etc.). Si está vacío, el botón abre WhatsApp con el pedido. */
   payUrl: string;
 }
 
-// ---------------- Experiencias (tarjetas con foto) ----------------
+// ---------------- Atracciones ----------------
 export interface Experiencia {
   id: string;
   titulo: string;
   texto: string;
   imagen: string;
-  etiqueta: string;
+  precio: string; // texto corto con el precio o "Incluida en la entrada"
 }
 
+/** Cuatro atracciones principales, con foto. */
 export const EXPERIENCIAS: Experiencia[] = [
-  { id: 'piscinas', titulo: 'Piscinas y toboganes', texto: 'Refréscate en medio de la naturaleza con áreas de descanso para toda la familia.', imagen: IMG.piscinas, etiqueta: 'Agua' },
-  { id: 'karts', titulo: 'Go karts', texto: 'La única pista de asfalto del oriente, además de una pista de terracería.', imagen: IMG.karts, etiqueta: 'Velocidad' },
-  { id: 'gotcha', titulo: 'Gotcha / Paintball', texto: 'Obstáculos naturales y artificiales para retos entre amigos y equipos.', imagen: IMG.gotcha, etiqueta: 'Aventura' },
-  { id: 'lanchitas', titulo: 'Lanchitas', texto: 'Pasea y diviértete en medio de nuestra laguna natural.', imagen: IMG.lanchitas, etiqueta: 'Laguna' },
-  { id: 'inflables', titulo: 'Inflables gigantes', texto: 'Diversión para los más pequeños de la casa.', imagen: IMG.grupoPiscina, etiqueta: 'Kids' },
-  { id: 'verdes', titulo: 'Áreas verdes', texto: 'Zonas de descanso, sombra y churrasqueras para convivir.', imagen: IMG.areasVerdes, etiqueta: 'Naturaleza' },
-  { id: 'aqua', titulo: 'Aqua zumba', texto: 'Ejercicio dentro de la piscina con instructora, en un entorno natural.', imagen: IMG.aquaZumba, etiqueta: 'Bienestar' },
-  { id: 'ecofit', titulo: 'Gimnasio EcoFit', texto: 'Salud, deporte y recreación al aire libre en armonía con el entorno.', imagen: IMG.gimnasio, etiqueta: 'Fitness' },
+  {
+    id: 'karts',
+    titulo: 'Go karts',
+    texto: 'Pista de asfalto y pista de terracería.',
+    imagen: IMG.karts,
+    precio: 'Desde Q25',
+  },
+  {
+    id: 'piscinas',
+    titulo: 'Piscinas y toboganes',
+    texto: 'Piscinas y toboganes, con áreas verdes y zonas de descanso.',
+    imagen: IMG.piscinas,
+    precio: 'Incluidas en la entrada de Q35',
+  },
+  {
+    id: 'gotcha',
+    titulo: 'Gotcha',
+    texto: 'Campo con obstáculos naturales y artificiales. Incluye marcadora, gas y protección.',
+    imagen: IMG.gotcha,
+    precio: 'Desde Q65',
+  },
+  {
+    id: 'lanchitas',
+    titulo: 'Lanchitas',
+    texto: 'Paseo en lanchitas por la laguna natural del parque.',
+    imagen: IMG.lanchitas,
+    precio: 'Consulta el precio',
+  },
+];
+
+/** Más cosas para hacer, sin foto propia. */
+export const ADEMAS = [
+  { id: 'inflables', titulo: 'Inflables gigantes', texto: 'Para los más pequeños de la casa.' },
+  { id: 'verdes', titulo: 'Áreas verdes', texto: 'Zonas de descanso. Churrasquera propia o alquilada por Q35.' },
+  { id: 'aqua', titulo: 'Aqua zumba', texto: 'Ejercicio en la piscina con instructora.' },
+  { id: 'ecofit', titulo: 'Gimnasio EcoFit', texto: 'Pase diario Q15. Planes mensuales y familiares.' },
 ];
 
 // ---------------- Pasaportes: ingreso ----------------
@@ -82,7 +110,6 @@ export const INGRESOS: Producto[] = [
     nombre: 'Pasaporte Adulto',
     precio: 35,
     detalle: ['Acceso a piscinas', 'Áreas verdes y zonas de descanso'],
-    destacado: 'Más popular',
     payUrl: '',
   },
   {
@@ -118,7 +145,7 @@ export const AVENTURA: Producto[] = [
     nombre: 'Go kart · Pista de terracería',
     precio: 25,
     etiquetaPrecio: '2 vueltas',
-    detalle: ['Casco y equipo de seguridad'],
+    detalle: ['Pista de terracería'],
     payUrl: '',
   },
   {
@@ -126,8 +153,7 @@ export const AVENTURA: Producto[] = [
     nombre: 'Go kart · Pista de asfalto',
     precio: 50,
     etiquetaPrecio: '4 min',
-    detalle: ['Aprox. 13 a 17 vueltas', 'La única pista de asfalto del oriente'],
-    destacado: 'Adrenalina pura',
+    detalle: ['Aprox. 13 a 17 vueltas', 'Pista de asfalto'],
     payUrl: '',
   },
   {
@@ -144,7 +170,6 @@ export const AVENTURA: Producto[] = [
     precio: 100,
     etiquetaPrecio: '120 balas',
     detalle: ['Marcadora y gas', 'Equipo de protección', 'Acceso al campo'],
-    destacado: 'Mejor valor',
     payUrl: '',
   },
 ];
@@ -174,7 +199,6 @@ export const HOSPEDAJE: Producto[] = [
     precio: 1200,
     etiquetaPrecio: 'por noche · 6 a 8 personas',
     detalle: ['2 habitaciones, sala y comedor', 'Cocina equipada y refrigeradora', 'Incluye 2 días de acceso al Ecoparque'],
-    destacado: 'Ideal para familias',
     payUrl: '',
   },
   {
@@ -270,11 +294,11 @@ export const PAGOS = {
 
 export const NORMAS = [
   'No se permite el ingreso de bebidas de ningún tipo, alcohólicas o no alcohólicas.',
-  'Puedes ingresar tus alimentos con un recargo de Q15 por persona.',
-  'Mascotas: solo raza pequeña y con correa, Q15.',
-  'Uso obligatorio de traje de baño apropiado en las piscinas.',
-  'Go karts y gotcha: sigue siempre las indicaciones del personal y usa el equipo de protección.',
-  'Hospedaje: check-in 3:00 p.m. · check-out 12:00 m.',
+  'Alimentos propios: recargo de Q15 por persona, adultos y niños. La entrada queda en Q50.',
+  'Churrasquera: trae la tuya o alquila una en el parque por Q35.',
+  'Mascotas: solo raza pequeña y con correa. Q15.',
+  'Hospedaje: check-in 3:00 p.m. y check-out 12:00 m.',
+  'Reservas: anticipo del 50%, comprobante de pago y copia del DPI del titular.',
 ];
 
 export const FAQ = [
