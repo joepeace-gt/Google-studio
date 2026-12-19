@@ -7,15 +7,13 @@ export const INFO = {
   nombre: 'Ecoparque Valle Escondido',
   ubicacion: 'Km. 141 ruta al Atlántico, Huité, Zacapa, Guatemala',
   horario: 'Todos los días · 9:30 a.m. a 6:30 p.m.',
-  // TODO: confirmar cuál es el WhatsApp oficial.
-  // El sitio anterior mostraba (502) 4149-9806 y Facebook mostraba 3100 5151.
-  whatsapp: '50231005151',
-  telefonoVisible: '3100 5151',
+  whatsapp: '50241499806',
+  telefonoVisible: '4149-9806',
   waze: 'https://waze.com/ul/hd48hyp4p9',
   maps: 'https://goo.gl/maps/fTUSyFKKqza1uzgH6',
   facebook: 'https://www.facebook.com/valleescondidohuite/',
-  // TODO: poner el Instagram real del parque.
-  instagram: '',
+  instagram: 'https://www.instagram.com/ecoparquevalleescondido/',
+  tiktok: 'https://www.tiktok.com/@valleescondido.club',
   checkIn: '3:00 p.m.',
   checkOut: '12:00 m.',
 };
@@ -24,7 +22,9 @@ export const INFO = {
 export const VIDEO = {
   mp4: '/video/hero.mp4',
   webm: '/video/hero.webm',
-  poster: '',
+  poster: '/video/hero-poster.jpg',
+  spot: '/video/spot.mp4',
+  spotPoster: '/video/spot-poster.jpg',
 };
 
 // Fotos provisionales tomadas del sitio actual del parque.

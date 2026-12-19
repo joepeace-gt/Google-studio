@@ -31,7 +31,17 @@ export default function Footer() {
               Instagram
             </a>
           )}
-          <a className="underline underline-offset-4" href={whatsappUrl('Hola, quiero información del Ecoparque Valle Escondido.')} target="_blank" rel="noopener noreferrer">WhatsApp {INFO.telefonoVisible}</a>
+          {INFO.tiktok && (
+            <a
+              className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura"
+              href={INFO.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              TikTok
+            </a>
+          )}
+          <a className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura" href={whatsappUrl('Hola, quiero información del Ecoparque Valle Escondido.')} target="_blank" rel="noopener noreferrer">WhatsApp {INFO.telefonoVisible}</a>
         </div>
       </div>
       <p className="mx-auto mt-8 max-w-6xl px-4 text-sm text-white/80">

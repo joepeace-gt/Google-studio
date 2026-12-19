@@ -3,6 +3,7 @@ import { MessageCircle, Navigation } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Experiencias from './components/Experiencias';
+import Video from './components/Video';
 import Tarifas from './components/Tarifas';
 import Hospedaje from './components/Hospedaje';
 import Restaurante from './components/Restaurante';
@@ -24,6 +25,7 @@ export default function App() {
       <main id="contenido">
         <Hero />
         <Experiencias />
+        <Video />
         <Tarifas />
         <Hospedaje />
         <Restaurante />
