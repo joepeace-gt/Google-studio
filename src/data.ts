@@ -106,18 +106,11 @@ export const ADEMAS = [
 // ---------------- Pasaportes: ingreso ----------------
 export const INGRESOS: Producto[] = [
   {
-    id: 'ingreso-adulto',
-    nombre: 'Pasaporte Adulto',
+    id: 'ingreso-general',
+    nombre: 'Pasaporte general',
     precio: 35,
-    detalle: ['Acceso a piscinas', 'Áreas verdes y zonas de descanso'],
-    payUrl: '',
-  },
-  {
-    id: 'ingreso-nino',
-    nombre: 'Pasaporte Niños',
-    precio: 35,
-    etiquetaPrecio: '5 a 12 años',
-    detalle: ['Acceso a piscinas', 'Áreas verdes y zonas de descanso'],
+    etiquetaPrecio: 'por persona',
+    detalle: ['Para adultos y para niños de 5 a 12 años', 'Acceso a piscinas', 'Áreas verdes y zonas de descanso'],
     payUrl: '',
   },
   {
