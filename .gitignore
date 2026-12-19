@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Taste Skill (122 MB): solo local. Reinstalar con: npx skills add Leonxlnx/taste-skill
+.claude/skills/design-taste-frontend/
