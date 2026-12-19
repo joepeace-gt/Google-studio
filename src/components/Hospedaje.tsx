@@ -10,7 +10,7 @@ export default function Hospedaje() {
         Todos incluyen 2 días de acceso al Ecoparque. Check-in {INFO.checkIn}, check-out {INFO.checkOut}
       </SectionTitle>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-12">
         <img
           src={IMG.alojamiento}
           alt="Alojamiento del Ecoparque Valle Escondido"
@@ -29,7 +29,7 @@ export default function Hospedaje() {
                 : whatsappUrl(`Hola, quiero reservar: ${p.nombre} (${q(p.precio)}). ¿Qué fechas tienen disponibles?`);
               const texto = enLinea ? 'Pagar en línea' : 'Reservar por WhatsApp';
               return (
-                <li key={p.id} className="grid gap-4 py-6 sm:grid-cols-[1fr_auto] sm:items-center">
+                <li key={p.id} className="grid grid-cols-1 gap-4 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                   <div>
                     <h3 className="text-2xl text-bosque">{p.nombre}</h3>
                     <p className="mt-1 text-suave">{p.etiquetaPrecio}</p>
@@ -54,7 +54,7 @@ export default function Hospedaje() {
             })}
           </ul>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
               <h3 className="mb-3 text-2xl">Cómo reservar</h3>
               <ol className="list-decimal space-y-2 pl-5">
@@ -67,9 +67,9 @@ export default function Hospedaje() {
               <h3 className="mb-3 text-2xl">Depósito o transferencia</h3>
               <ul className="space-y-2">
                 {PAGOS.cuentas.map((c) => (
-                  <li key={c.banco} className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3">
+                  <li key={c.banco} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-white px-4 py-3">
                     <span className="font-semibold">{c.banco}</span>
-                    <span className="nums select-all font-mono">{c.numero}</span>
+                    <span className="nums select-all break-all font-mono">{c.numero}</span>
                   </li>
                 ))}
               </ul>

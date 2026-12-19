@@ -82,14 +82,14 @@ export const EXPERIENCIAS: Experiencia[] = [
   {
     id: 'gotcha',
     titulo: 'Gotcha',
-    texto: 'Campo con obstáculos naturales y artificiales. Incluye marcadora, gas y protección.',
+    texto: 'Incluye marcadora, gas, equipo de protección y acceso al campo.',
     imagen: IMG.gotcha,
     precio: 'Desde Q65',
   },
   {
     id: 'lanchitas',
     titulo: 'Lanchitas',
-    texto: 'Paseo en lanchitas por la laguna natural del parque.',
+    texto: 'Paseo en lanchitas por la laguna del parque.',
     imagen: IMG.lanchitas,
     precio: 'Consulta el precio',
   },
@@ -99,7 +99,7 @@ export const EXPERIENCIAS: Experiencia[] = [
 export const ADEMAS = [
   { id: 'inflables', titulo: 'Inflables gigantes', texto: 'Para los más pequeños de la casa.' },
   { id: 'verdes', titulo: 'Áreas verdes', texto: 'Zonas de descanso. Churrasquera propia o alquilada por Q35.' },
-  { id: 'aqua', titulo: 'Aqua zumba', texto: 'Ejercicio en la piscina con instructora.' },
+  { id: 'aqua', titulo: 'Aqua zumba', texto: 'Clases de ejercicio en la piscina.' },
   { id: 'ecofit', titulo: 'Gimnasio EcoFit', texto: 'Pase diario Q15. Planes mensuales y familiares.' },
 ];
 

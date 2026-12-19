@@ -22,7 +22,7 @@ export default function Experiencias() {
   return (
     <section id="atracciones" className="bg-crema py-20">
       <SectionTitle title="Atracciones">Agua, velocidad y juegos de equipo en el mismo parque.</SectionTitle>
-      <div className="on-dark mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[18rem_18rem]">
+      <div className="on-dark mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[18rem_18rem]">
         {EXPERIENCIAS.map((e) => (
           <article
             key={e.id}
@@ -46,11 +46,11 @@ export default function Experiencias() {
         ))}
       </div>
 
-      <ul className="mx-auto mt-10 grid max-w-6xl gap-x-8 gap-y-6 px-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-x-8 gap-y-6 px-4 sm:grid-cols-2 lg:grid-cols-4">
         {ADEMAS.map((a) => (
           <li key={a.id} className="flex gap-4">
-            <span className="mt-1 text-bosque-claro">{ICONOS[a.id]}</span>
-            <div>
+            <span className="mt-1 shrink-0 text-bosque-claro">{ICONOS[a.id]}</span>
+            <div className="min-w-0 break-words">
               <h3 className="text-xl text-bosque">{a.titulo}</h3>
               <p className="mt-1 text-suave">{a.texto}</p>
             </div>

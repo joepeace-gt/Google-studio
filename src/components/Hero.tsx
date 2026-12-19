@@ -58,7 +58,7 @@ export default function Hero() {
       )}
 
       <div className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-32 md:pb-20">
-        <h1 className="rise max-w-4xl text-5xl leading-[1.02] md:text-7xl" style={{ '--i': 0 } as React.CSSProperties}>
+        <h1 className="rise max-w-4xl text-[min(3rem,12vw)] leading-[1.02] md:text-7xl" style={{ '--i': 0 } as React.CSSProperties}>
           Ecoparque <span className="text-aventura">Valle Escondido</span>
         </h1>
         <p className="rise mt-5 max-w-2xl text-xl text-white/95" style={{ '--i': 1 } as React.CSSProperties}>

@@ -1,5 +1,45 @@
 @import "tailwindcss";
 
+/* Fuentes alojadas en el sitio (subconjunto latino) y fuentes de respaldo con la misma medida,
+   para que el texto no se reacomode cuando llegan. */
+@font-face {
+  font-family: "Lilita One";
+  src: url("/fonts/lilita-one-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend Deca";
+  src: url("/fonts/lexend-deca-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend Deca";
+  src: url("/fonts/lexend-deca-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lilita Respaldo";
+  src: local("Arial"), local("Helvetica"), local("Arimo"), local("Liberation Sans");
+  size-adjust: 96.01%;
+  ascent-override: 96.14%;
+  descent-override: 22.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lexend Respaldo";
+  src: local("Arial"), local("Helvetica"), local("Arimo"), local("Liberation Sans");
+  size-adjust: 109.91%;
+  ascent-override: 90.98%;
+  descent-override: 22.74%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-bosque: #0f3d2e;
   --color-bosque-claro: #1c5a44;
@@ -8,8 +48,8 @@
   --color-aventura-texto: #a84f00; /* naranja para texto sobre fondo claro (5.5:1) */
   --color-laguna: #0e8fa1;
   --color-crema: #fbf8f1;
-  --font-display: "Lilita One", "Arial Rounded MT Bold", Arial, sans-serif;
-  --font-sans: "Lexend Deca", Arial, Helvetica, sans-serif;
+  --font-display: "Lilita One", "Lilita Respaldo", "Arial Rounded MT Bold", Arial, sans-serif;
+  --font-sans: "Lexend Deca", "Lexend Respaldo", Arial, Helvetica, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -31,6 +71,7 @@ h1, h2, h3, .font-display {
   font-family: var(--font-display);
   letter-spacing: 0.01em;
   text-wrap: balance;
+  overflow-wrap: anywhere; /* una palabra larga se parte solo si no cabe */
 }
 
 p, li { text-wrap: pretty; }

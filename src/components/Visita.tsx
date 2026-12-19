@@ -9,7 +9,7 @@ export default function Visita() {
     <>
       <section id="saber" className="bg-crema py-20">
         <SectionTitle title="Antes de visitarnos" />
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 md:grid-cols-2">
           <div>
             <h3 className="mb-3 text-2xl">Normas y recargos</h3>
             <ul className="divide-y divide-bosque/15 border-y border-bosque/15">
@@ -55,7 +55,7 @@ export default function Visita() {
 
       <section id="visitanos" className="bg-white py-20">
         <SectionTitle title="Cómo llegar" />
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 md:grid-cols-2">
           <ul className="space-y-4 text-lg">
             <li className="flex gap-3">
               <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-aventura-texto" />
@@ -82,8 +82,7 @@ export default function Visita() {
           <div className="rounded-2xl bg-crema p-8">
             <h3 className="text-3xl">Eventos y team building</h3>
             <p className="mt-3 text-suave">
-              Los go karts y el gotcha sirven para actividades de equipo. Cotiza tu convivio, cumpleaños o actividad
-              empresarial.
+              Cotiza tu convivio, tu cumpleaños o la actividad de tu empresa.
             </p>
             <Button
               href={whatsappUrl('Hola, quiero cotizar un evento o team building en Valle Escondido.')}

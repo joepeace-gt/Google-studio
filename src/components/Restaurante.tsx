@@ -9,8 +9,8 @@ function Lista({ titulo, items }: { titulo: string; items: { nombre: string; pre
       <ul className="divide-y divide-bosque/15 border-y border-bosque/15">
         {items.map((i) => (
           <li key={i.nombre} className="flex justify-between gap-4 py-3">
-            <span>{i.nombre}</span>
-            <span className="nums font-semibold text-aventura-texto">{q(i.precio)}</span>
+            <span className="min-w-0 break-words">{i.nombre}</span>
+            <span className="nums shrink-0 font-semibold text-aventura-texto">{q(i.precio)}</span>
           </li>
         ))}
       </ul>
@@ -24,7 +24,7 @@ export default function Restaurante() {
       <SectionTitle title="Restaurante">
         Come en el parque o trae tus alimentos con un recargo de Q15 por persona.
       </SectionTitle>
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 md:grid-cols-2">
         <Lista titulo="Platos principales" items={MENU.platos} />
         <Lista titulo="Bebidas y complementos" items={MENU.bebidas} />
       </div>

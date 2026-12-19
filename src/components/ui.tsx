@@ -49,7 +49,7 @@ export function Button({
       href={href}
       aria-label={label}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className={`press inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold ${VARIANTS[variant]} ${className}`}
+      className={`press inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-semibold ${VARIANTS[variant]} ${className}`}
     >
       {children}
     </a>

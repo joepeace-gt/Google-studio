@@ -23,7 +23,7 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-bosque text-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <a href="#inicio" className="font-display text-2xl leading-none py-3">
+        <a href="#inicio" className="min-w-0 py-3 font-display text-[min(1.5rem,6vw)] leading-none">
           Valle <span className="text-aventura">Escondido</span>
         </a>
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
@@ -33,7 +33,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={whatsappUrl('Hola, quisiera información del Ecoparque Valle Escondido.')}
             target="_blank"

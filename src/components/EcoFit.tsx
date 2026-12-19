@@ -8,7 +8,7 @@ export default function EcoFit() {
       <SectionTitle title="Gimnasio EcoFit" dark>
         Salud, deporte y recreación al aire libre, junto a la naturaleza.
       </SectionTitle>
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <img
             src={IMG.gimnasio}
@@ -25,18 +25,18 @@ export default function EcoFit() {
             Consultar planes por WhatsApp
           </Button>
         </div>
-        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
           {GYM.map((g) => (
             <div key={g.grupo}>
               <h3 className="mb-2 text-2xl text-aventura">{g.grupo}</h3>
               <ul className="divide-y divide-white/20 border-y border-white/20">
                 {g.items.map((i) => (
                   <li key={i.nombre} className="flex items-baseline justify-between gap-4 py-2.5">
-                    <span>
+                    <span className="min-w-0 break-words">
                       {i.nombre}
                       {i.nota && <span className="block text-sm text-white/80">{i.nota}</span>}
                     </span>
-                    <span className="nums font-semibold">{i.precio}</span>
+                    <span className="nums shrink-0 font-semibold">{i.precio}</span>
                   </li>
                 ))}
               </ul>
