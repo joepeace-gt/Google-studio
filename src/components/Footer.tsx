@@ -1,5 +1,5 @@
 import React from 'react';
-import { INFO } from '../data';
+import { INFO, whatsappUrl } from '../data';
 
 export default function Footer() {
   return (
@@ -31,7 +31,7 @@ export default function Footer() {
               Instagram
             </a>
           )}
-          <p>WhatsApp {INFO.telefonoVisible}</p>
+          <a className="underline underline-offset-4" href={whatsappUrl('Hola, quiero información del Ecoparque Valle Escondido.')} target="_blank" rel="noopener noreferrer">WhatsApp {INFO.telefonoVisible}</a>
         </div>
       </div>
       <p className="mx-auto mt-8 max-w-6xl px-4 text-sm text-white/80">

@@ -69,10 +69,10 @@ export default function Visita() {
               <Phone aria-hidden className="mt-1 size-5 shrink-0 text-aventura-texto" />
               {INFO.telefonoVisible}
             </li>
-            <li className="flex flex-wrap gap-3 pt-2">
+            <li className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap">
               <Button href={INFO.waze} variant="dark">
                 <Navigation aria-hidden className="size-4" />
-                Abrir en Waze
+                Waze
               </Button>
               <Button href={INFO.maps} variant="dark">
                 Google Maps
