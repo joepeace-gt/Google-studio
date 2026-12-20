@@ -34,13 +34,13 @@ export default function EcoFit() {
                   <li key={i.nombre} className="flex items-baseline justify-between gap-4 py-2.5">
                     <span className="min-w-0 break-words">
                       {i.nombre}
-                      {i.nota && <span className="block text-sm text-white/80">{i.nota}</span>}
+                      {i.nota && <span className="block text-base text-white/80">{i.nota}</span>}
                     </span>
                     <span className="nums shrink-0 font-semibold">{i.precio}</span>
                   </li>
                 ))}
               </ul>
-              {g.nota && <p className="mt-2 text-sm text-white/80">{g.nota}</p>}
+              {g.nota && <p className="mt-2 text-base text-white/80">{g.nota}</p>}
             </div>
           ))}
         </div>

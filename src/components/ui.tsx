@@ -75,7 +75,7 @@ export function ProductCard({ p, reserva = false }: { p: Producto; reserva?: boo
         <span className="nums font-display text-4xl text-aventura-texto">{q(p.precio)}</span>
         {p.etiquetaPrecio && <span className="text-sm text-suave">{p.etiquetaPrecio}</span>}
       </p>
-      <ul className="mt-4 flex-1 space-y-2 text-sm text-bosque">
+      <ul className="mt-4 flex-1 space-y-2 text-base text-bosque">
         {p.detalle.map((d) => (
           <li key={d} className="flex gap-2">
             <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-bosque-claro" />
@@ -83,7 +83,7 @@ export function ProductCard({ p, reserva = false }: { p: Producto; reserva?: boo
           </li>
         ))}
       </ul>
-      {p.nota && <p className="mt-4 border-t border-bosque/10 pt-3 text-sm text-suave">{p.nota}</p>}
+      {p.nota && <p className="mt-4 border-t border-bosque/10 pt-3 text-base text-suave">{p.nota}</p>}
       <Button href={href} className="mt-5 w-full" label={`${texto}: ${p.nombre}`}>
         {texto}
       </Button>

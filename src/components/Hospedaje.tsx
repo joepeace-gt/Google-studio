@@ -33,7 +33,7 @@ export default function Hospedaje() {
                   <div>
                     <h3 className="text-2xl text-bosque">{p.nombre}</h3>
                     <p className="mt-1 text-suave">{p.etiquetaPrecio}</p>
-                    <ul className="mt-3 space-y-1.5 text-sm">
+                    <ul className="mt-3 space-y-1.5 text-base">
                       {p.detalle.map((d) => (
                         <li key={d} className="flex gap-2">
                           <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-bosque-claro" />
@@ -41,7 +41,7 @@ export default function Hospedaje() {
                         </li>
                       ))}
                     </ul>
-                    {p.nota && <p className="mt-3 text-sm font-semibold text-aventura-texto">{p.nota}</p>}
+                    {p.nota && <p className="mt-3 text-base font-semibold text-aventura-texto">{p.nota}</p>}
                   </div>
                   <div className="sm:text-right">
                     <p className="nums font-display text-4xl text-aventura-texto">{q(p.precio)}</p>
