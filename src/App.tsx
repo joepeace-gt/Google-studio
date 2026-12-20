@@ -9,6 +9,13 @@ import Hospedaje from './components/Hospedaje';
 import Restaurante from './components/Restaurante';
 import EcoFit from './components/EcoFit';
 import Visita from './components/Visita';
+import Paquetes from './components/Paquetes';
+import Galeria from './components/Galeria';
+import Testimonios from './components/Testimonios';
+import Reserva from './components/Reserva';
+import Cotizador from './components/Cotizador';
+import Contacto from './components/Contacto';
+import Chatbot from './components/Chatbot';
 import Footer from './components/Footer';
 import { INFO, whatsappUrl } from './data';
 
@@ -27,12 +34,19 @@ export default function App() {
         <Experiencias />
         <Video />
         <Tarifas />
+        <Paquetes />
+        <Cotizador />
         <Hospedaje />
         <Restaurante />
         <EcoFit />
+        <Galeria />
+        <Testimonios />
+        <Reserva />
         <Visita />
+        <Contacto />
       </main>
       <Footer />
+      <Chatbot />
 
       {/* Barra fija en teléfono: las dos acciones que más se usan */}
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-bosque/10 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">

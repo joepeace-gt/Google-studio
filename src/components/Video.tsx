@@ -9,7 +9,7 @@ export default function Video() {
       <SectionTitle title="Conoce el parque" dark>
         Un recorrido de un minuto por las piscinas, la pista de go karts, el campo de gotcha y el hospedaje.
       </SectionTitle>
-      <div className="mx-auto max-w-6xl px-4">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <video
           className="aspect-video w-full rounded-2xl bg-black"
           controls

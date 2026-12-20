@@ -5,9 +5,12 @@ import { whatsappUrl } from '../data';
 const LINKS = [
   { href: '#atracciones', label: 'Atracciones' },
   { href: '#tarifas', label: 'Tarifas' },
+  { href: '#cotizador', label: 'Cotizar' },
   { href: '#hospedaje', label: 'Hospedaje' },
   { href: '#restaurante', label: 'Restaurante' },
+  { href: '#reservar', label: 'Reservar' },
   { href: '#visitanos', label: 'Cómo llegar' },
+  { href: '#contacto', label: 'Contacto' },
 ];
 
 export default function Header() {
@@ -22,7 +25,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-bosque text-white">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#inicio" className="min-w-0 py-3 font-display text-[min(1.5rem,6vw)] leading-none">
           Valle <span className="text-aventura">Escondido</span>
         </a>

@@ -8,7 +8,7 @@ export default function EcoFit() {
       <SectionTitle title="Gimnasio EcoFit" dark>
         Salud, deporte y recreación al aire libre, junto a la naturaleza.
       </SectionTitle>
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <img
             src={IMG.gimnasio}

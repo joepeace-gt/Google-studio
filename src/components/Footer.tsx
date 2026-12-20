@@ -4,7 +4,7 @@ import { INFO, whatsappUrl } from '../data';
 export default function Footer() {
   return (
     <footer className="bg-bosque pb-28 pt-10 text-white/90 lg:pb-10">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 md:flex-row">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-5 sm:px-8 md:flex-row">
         <div>
           <p className="font-display text-2xl text-white">
             Valle <span className="text-aventura">Escondido</span>
@@ -44,7 +44,7 @@ export default function Footer() {
           <a className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura" href={whatsappUrl('Hola, quiero información del Ecoparque Valle Escondido.')} target="_blank" rel="noopener noreferrer">WhatsApp {INFO.telefonoVisible}</a>
         </div>
       </div>
-      <p className="mx-auto mt-8 max-w-6xl px-4 text-sm text-white/80">
+      <p className="mx-auto mt-8 max-w-6xl px-5 sm:px-8 text-sm text-white/80">
         © {new Date().getFullYear()} Ecoparque Valle Escondido. Precios en quetzales, sujetos a cambio.
       </p>
     </footer>

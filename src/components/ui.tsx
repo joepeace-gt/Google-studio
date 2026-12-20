@@ -13,7 +13,7 @@ export function SectionTitle({
   dark?: boolean;
 }) {
   return (
-    <div className="max-w-6xl mx-auto px-4 mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
       <h2 className={`text-4xl md:text-5xl ${dark ? 'text-white' : 'text-bosque'}`}>{title}</h2>
       {children && (
         <p className={`max-w-md text-lg ${dark ? 'text-white/85' : 'text-suave'}`}>{children}</p>
@@ -88,5 +88,60 @@ export function ProductCard({ p, reserva = false }: { p: Producto; reserva?: boo
         {texto}
       </Button>
     </article>
+  );
+}
+
+/** Contador con botones grandes (−/+). El valor se anuncia a lectores de pantalla. */
+export function Stepper({
+  id,
+  label,
+  hint,
+  value,
+  onChange,
+  min = 0,
+  max = 99,
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  value: number;
+  onChange: (n: number) => void;
+  min?: number;
+  max?: number;
+}) {
+  const btn =
+    'press grid size-11 shrink-0 place-items-center rounded-full bg-bosque text-xl font-semibold text-white disabled:bg-bosque/25 disabled:text-white/70';
+  return (
+    <div className="flex items-center justify-between gap-4 py-3">
+      <div className="min-w-0">
+        <p id={`${id}-l`} className="font-semibold">
+          {label}
+        </p>
+        {hint && <p className="text-base text-suave">{hint}</p>}
+      </div>
+      <div role="group" aria-labelledby={`${id}-l`} className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          className={btn}
+          aria-label={`Quitar uno: ${label}`}
+          disabled={value <= min}
+          onClick={() => onChange(Math.max(min, value - 1))}
+        >
+          −
+        </button>
+        <output className="nums w-9 text-center text-xl font-semibold" aria-live="polite">
+          {value}
+        </output>
+        <button
+          type="button"
+          className={btn}
+          aria-label={`Agregar uno: ${label}`}
+          disabled={value >= max}
+          onClick={() => onChange(Math.min(max, value + 1))}
+        >
+          +
+        </button>
+      </div>
+    </div>
   );
 }

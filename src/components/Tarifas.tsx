@@ -18,7 +18,7 @@ export default function Tarifas() {
           ? 'Precios en quetzales. Pago con tarjeta sin recargo; si un producto aún no tiene pago en línea, el botón te lleva a WhatsApp.'
           : 'Precios en quetzales. Haz tu pedido por WhatsApp; el pago con tarjeta estará disponible pronto.'}
       </SectionTitle>
-      <div className="mx-auto max-w-6xl px-4">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mb-8 flex flex-wrap gap-2">
           {GRUPOS.map((g) => (
             <button

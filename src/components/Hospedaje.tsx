@@ -10,7 +10,7 @@ export default function Hospedaje() {
         Todos incluyen 2 días de acceso al Ecoparque. Check-in {INFO.checkIn}, check-out {INFO.checkOut}
       </SectionTitle>
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <img
           src={IMG.alojamiento}
           alt="Alojamiento del Ecoparque Valle Escondido"

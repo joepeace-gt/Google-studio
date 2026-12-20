@@ -7,6 +7,7 @@ export const INFO = {
   nombre: 'Ecoparque Valle Escondido',
   ubicacion: 'Km. 141 ruta al Atlántico, Huité, Zacapa, Guatemala',
   horario: 'Todos los días · 9:30 a.m. a 6:30 p.m.',
+  diasAbierto: 'Lunes a domingo, los 365 días del año, incluidos los días festivos.',
   whatsapp: '50241499806',
   telefonoVisible: '4149-9806',
   waze: 'https://waze.com/ul/hd48hyp4p9',
@@ -300,13 +301,75 @@ export const NORMAS = [
 
 export const FAQ = [
   { p: '¿Cuánto cuesta la entrada?', r: 'Q35 por persona, adultos y niños de 5 a 12 años. Incluye piscinas, áreas verdes y zonas de descanso.' },
-  { p: '¿Cuál es el horario?', r: 'Abrimos todos los días de 9:30 a.m. a 6:30 p.m.' },
+  { p: '¿Cuál es el horario?', r: 'Abrimos de 9:30 a.m. a 6:30 p.m., de lunes a domingo, los 365 días del año, incluidos los días festivos.' },
   { p: '¿Puedo llevar mi comida?', r: 'Sí, con un recargo de Q15 por persona (la entrada queda en Q50). Puedes traer tu churrasquera o alquilar una por Q35. No se permiten bebidas.' },
   { p: '¿Aceptan mascotas?', r: 'Sí, solo de raza pequeña y con correa, con un cargo de Q15.' },
   { p: '¿Cómo reservo hospedaje o camping?', r: (HAY_PAGO_EN_LINEA ? 'Escríbenos por WhatsApp o usa el enlace de pago. ' : 'Escríbenos por WhatsApp. ') + 'Se confirma con el 50% de anticipo, comprobante de pago y copia del DPI del titular.' },
   { p: '¿Cómo puedo pagar?', r: HAY_PAGO_EN_LINEA ? 'Por transferencia o depósito (Banrural o BI) o con tarjeta mediante enlace de pago, sin recargo.' : 'Por transferencia o depósito (Banrural o BI). El pago con tarjeta estará disponible pronto.' },
   { p: '¿Hacen eventos y team building?', r: 'Sí. Los go karts y el gotcha son ideales para equipos de trabajo. Cotiza por WhatsApp.' },
 ];
+
+// ---------------- Cargos sueltos usados por el cotizador ----------------
+export const RECARGO_ALIMENTOS = 15; // por persona
+export const CHURRASQUERA = 35; // alquiler en el parque
+
+/** Precio de un producto del tarifario por su id, para que el cotizador no repita cifras. */
+export const precioDe = (id: string): number => {
+  const p = [...INGRESOS, ...AVENTURA, ...HOSPEDAJE].find((x) => x.id === id);
+  if (!p) throw new Error(`Producto sin precio: ${id}`);
+  return p.precio;
+};
+
+// ---------------- Paquetes y servicios ----------------
+export const PAQUETES = [
+  {
+    id: 'convivios',
+    titulo: 'Convivios y cumpleaños',
+    texto: 'Piscinas, toboganes y áreas verdes para celebrar en familia o con amigos.',
+    puntos: ['Entrada Q35 por persona', 'Con tus alimentos: Q50 por persona', 'Churrasquera propia o alquilada por Q35'],
+    cta: 'Cotizar mi convivio',
+    href: '#cotizador',
+  },
+  {
+    id: 'empresas',
+    titulo: 'Eventos empresariales',
+    texto: 'Go karts y gotcha para actividades de equipo y team building.',
+    puntos: ['Go karts desde Q25', 'Gotcha desde Q65, con equipo de protección', 'Cotizamos según el tamaño del grupo'],
+    cta: 'Pedir cotización',
+    href: '#contacto',
+  },
+  {
+    id: 'alojamiento',
+    titulo: 'Alojamiento',
+    texto: 'Megadobes, bungaló familiar y camping rodeados de áreas verdes.',
+    puntos: ['Desde Q525 por noche', 'Camping: Q150 por persona', 'Incluye 2 días de acceso al Ecoparque'],
+    cta: 'Ver alojamiento',
+    href: '#hospedaje',
+  },
+];
+
+// ---------------- Galería ----------------
+export const GALERIA: { src: string; alt: string }[] = [
+  { src: IMG.piscinas, alt: 'Piscinas y toboganes del Ecoparque' },
+  { src: IMG.karts, alt: 'Go karts en la pista del parque' },
+  { src: IMG.gotcha, alt: 'Campo de gotcha' },
+  { src: IMG.lanchitas, alt: 'Lanchitas en la laguna del parque' },
+  { src: IMG.areasVerdes, alt: 'Áreas verdes y zonas de descanso' },
+  { src: IMG.alojamiento, alt: 'Alojamiento del Ecoparque' },
+  { src: IMG.aquaZumba, alt: 'Clase de aqua zumba en la piscina' },
+  { src: IMG.gimnasio, alt: 'Gimnasio EcoFit' },
+  { src: IMG.grupoPiscina, alt: 'Grupo disfrutando de la piscina' },
+];
+
+// ---------------- Testimonios ----------------
+// Solo se muestran los que el parque entregue con permiso de quien los escribió.
+// Mientras la lista esté vacía, la sección no aparece en el sitio.
+export interface Testimonio {
+  nombre: string;
+  texto: string;
+  origen?: string; // por ejemplo: "Familia desde Zacapa", "Empresa"
+}
+export const TESTIMONIOS: Testimonio[] = [];
 
 export const q = (n: number) => `Q${n.toLocaleString('es-GT')}`;
 
