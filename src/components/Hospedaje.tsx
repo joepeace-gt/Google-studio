@@ -69,7 +69,14 @@ export default function Hospedaje() {
                 {PAGOS.cuentas.map((c) => (
                   <li key={c.banco} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-white px-4 py-3">
                     <span className="font-semibold">{c.banco}</span>
-                    <span className="nums select-all break-all font-mono">{c.numero}</span>
+                    <span className="nums select-all font-mono">
+                      {(c.numero.match(/.{1,4}/g) ?? [c.numero]).map((g, i) => (
+                        <span key={i}>
+                          {i > 0 && <wbr />}
+                          {g}
+                        </span>
+                      ))}
+                    </span>
                   </li>
                 ))}
               </ul>

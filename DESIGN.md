@@ -12,13 +12,14 @@ colors:
   blanco: "#ffffff"
 typography:
   display:
-    fontFamily: "Lilita One, Arial Rounded MT Bold, Arial, sans-serif"
+    fontFamily: "Lilita One, Lilita Respaldo, Arial Rounded MT Bold, Arial, sans-serif"
     fontWeight: 400
     letterSpacing: "0.01em"
   body:
-    fontFamily: "Lexend Deca, Arial, Helvetica, sans-serif"
+    fontFamily: "Lexend Deca, Lexend Respaldo, Arial, Helvetica, sans-serif"
     fontWeight: 400
 rounded:
+  focus: "6px"
   card: "16px"
   pill: "9999px"
 spacing:
@@ -52,6 +53,8 @@ components:
 El sitio se siente como llegar al parque un sábado: verde y agua, colores directos y todo a la vista. Los precios, el horario y los botones se leen al primer vistazo, sin trucos. Las protagonistas son las actividades y las fotos reales del parque; no hay mascota ni ilustraciones de relleno.
 
 Rechazos confirmados: sin mascota o personaje como objeto central; sin etiquetas pequeñas sobre los títulos; sin emojis como iconos; sin cuadrículas de tarjetas idénticas; sin insignias de "más popular" que el dueño no haya respaldado.
+
+Las fuentes "Lilita Respaldo" y "Lexend Respaldo" no son parte de la marca: son Arial ajustada a las medidas de cada fuente real, para que el texto no se mueva mientras cargan. El radio de 6 px es solo para el anillo de foco del teclado.
 
 **Key Characteristics:**
 - Verde bosque como base, naranja solo para la acción.
