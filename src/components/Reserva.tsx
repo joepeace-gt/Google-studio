@@ -1,14 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
-import { FERIADOS, whatsappUrl } from '../data';
+import { INFO, whatsappUrl } from '../data';
 import { SectionTitle, Stepper } from './ui';
 
 const NOMBRES_DIA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 const fmtLargo = new Intl.DateTimeFormat('es-GT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const fmtMes = new Intl.DateTimeFormat('es-GT', { month: 'long', year: 'numeric' });
-
-const clave = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 const hoy = () => {
   const d = new Date();
@@ -23,7 +20,6 @@ export default function Reserva() {
   const [adultos, setAdultos] = useState(2);
   const [ninos, setNinos] = useState(0);
   const [mascotas, setMascotas] = useState(0);
-  const [apartar, setApartar] = useState(false);
 
   const mesTitulo = fmtMes.format(mes).replace(/^./, (c) => c.toUpperCase());
   const primero = (mes.getDay() + 6) % 7; // lunes = 0
@@ -34,24 +30,16 @@ export default function Reserva() {
     ...Array.from({ length: diasEnMes }, (_, i) => new Date(mes.getFullYear(), mes.getMonth(), i + 1)),
   ];
 
-  // En feriados y días festivos no se aparta ningún área: se ocupan por orden de llegada.
-  const feriado = sel ? FERIADOS.some((f) => f.fecha === clave(sel)) : false;
-  const apartarArea = apartar && !feriado;
-
-  const grupo = `${adultos} adulto${adultos === 1 ? '' : 's'} y ${ninos} niño${ninos === 1 ? '' : 's'}${
-    mascotas ? `, con ${mascotas} mascota${mascotas === 1 ? '' : 's'}` : ''
-  }`;
   const mensaje = sel
-    ? apartarArea
-      ? `Hola, quiero apartar un área del Ecoparque Valle Escondido para mi grupo el ${fmtLargo.format(sel)}. Seremos ${grupo}. ¿Me confirman?`
-      : `Hola, quiero avisar mi visita al Ecoparque Valle Escondido el ${fmtLargo.format(sel)}. Seremos ${grupo}. ¿Me confirman?`
+    ? `Hola, quiero avisar mi visita al Ecoparque Valle Escondido el ${fmtLargo.format(sel)}. Seremos ${adultos} adulto${
+        adultos === 1 ? '' : 's'
+      } y ${ninos} niño${ninos === 1 ? '' : 's'}${mascotas ? `, con ${mascotas} mascota${mascotas === 1 ? '' : 's'}` : ''}. ¿Me confirman?`
     : '';
 
   return (
     <section id="reservar" className="bg-white py-20 md:py-24">
-      <SectionTitle title="Avísanos que vienes (opcional)">
-        No necesitas reservar para entrar: llegas, pagas tu ingreso y listo. Escríbenos solo si quieres hospedarte o apartar un área
-        para tu grupo.
+      <SectionTitle title="Reserva tu visita">
+        Elige el día y cuántos van. Te confirmamos por WhatsApp. Abrimos {INFO.diasAbierto.toLowerCase()}
       </SectionTitle>
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 sm:px-8 md:grid-cols-2 md:gap-12">
         <div className="rounded-2xl bg-crema p-4 sm:p-6">
@@ -117,31 +105,6 @@ export default function Reserva() {
             <Stepper id="r-ad" label="Adultos" value={adultos} onChange={setAdultos} min={1} />
             <Stepper id="r-ni" label="Niños" hint="De 5 a 12 años" value={ninos} onChange={setNinos} />
             <Stepper id="r-ma" label="Mascotas" hint="Solo raza pequeña y con correa" value={mascotas} onChange={setMascotas} />
-            <div className="py-3">
-              <label
-                htmlFor="r-area"
-                className={`flex items-start justify-between gap-4 ${feriado ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}`}
-              >
-                <span className="min-w-0">
-                  <span className="block font-semibold">Apartar un área del parque</span>
-                  <span className="block text-base text-suave">Para grupos que quieran estar juntos o con más privacidad.</span>
-                </span>
-                <input
-                  id="r-area"
-                  type="checkbox"
-                  checked={apartarArea}
-                  disabled={feriado}
-                  aria-describedby={feriado ? 'r-area-feriado' : undefined}
-                  onChange={(e) => setApartar(e.target.checked)}
-                  className="mt-1 size-7 shrink-0 accent-bosque"
-                />
-              </label>
-              {feriado && (
-                <p id="r-area-feriado" role="status" className="mt-2 rounded-xl bg-aventura/20 px-4 py-3 font-semibold">
-                  En feriados y días festivos no se reservan áreas: se ocupan por orden de llegada.
-                </p>
-              )}
-            </div>
           </div>
           <div className="mt-6">
             <p className="min-h-12 text-lg" aria-live="polite">
@@ -161,7 +124,7 @@ export default function Reserva() {
                 className="press mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-aventura px-6 py-3 font-semibold text-bosque hover:bg-[#ffa03c]"
               >
                 <MessageCircle aria-hidden className="size-5" />
-                Avisar por WhatsApp
+                Reservar por WhatsApp
               </a>
             ) : (
               <button
@@ -170,11 +133,11 @@ export default function Reserva() {
                 className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-bosque/15 px-6 py-3 font-semibold text-bosque/70"
               >
                 <MessageCircle aria-hidden className="size-5" />
-                Avisar por WhatsApp
+                Reservar por WhatsApp
               </button>
             )}
             <p className="mt-3 text-base text-suave">
-              Se abre WhatsApp con tu mensaje listo.{apartarArea && ' El área queda confirmada cuando te respondemos.'}
+              Se abre WhatsApp con tu mensaje listo. La visita queda confirmada cuando te respondemos.
             </p>
           </div>
         </div>

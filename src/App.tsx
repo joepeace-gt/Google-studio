@@ -16,7 +16,6 @@ import Reserva from './components/Reserva';
 import Cotizador from './components/Cotizador';
 import Contacto from './components/Contacto';
 import Chatbot from './components/Chatbot';
-import QuedateBanda from './components/QuedateBanda';
 import Footer from './components/Footer';
 import { INFO, whatsappUrl } from './data';
 
@@ -39,7 +38,6 @@ export default function App() {
         <Cotizador />
         <Hospedaje />
         <Restaurante />
-        <QuedateBanda />
         <EcoFit />
         <Galeria />
         <Testimonios />

@@ -200,7 +200,7 @@ export const HOSPEDAJE: Producto[] = [
     nombre: 'Camping',
     precio: 150,
     etiquetaPrecio: 'por persona',
-    detalle: ['Mínimo de 10 personas', 'Uso de baños, seguridad y área de fogatas', 'Incluye 2 días de acceso al Ecoparque'],
+    detalle: ['Uso de baños, seguridad y área de fogatas', 'Incluye 2 días de acceso al Ecoparque'],
     nota: 'Alquiler de casa de acampar desde Q50.',
     payUrl: '',
   },
@@ -249,20 +249,6 @@ export const GYM: PlanGym[] = [
     nota: 'Solo núcleo familiar: parejas e hijos. Los niños no aplican. No incluye domingos.',
   },
 ];
-
-/** Encabezado de la sección EcoFit. El gimnasio abre antes que el parque. */
-export const GYM_INFO = {
-  gancho: 'Entrena rodeado de árboles',
-  cifras: [
-    { valor: 'Q15', etiqueta: 'Pase diario' },
-    { valor: 'Q199', etiqueta: 'Mensual' },
-    { valor: 'Q350', etiqueta: 'Familiar (2 familiares)' },
-  ],
-  horario: 'Lunes a viernes de 7:00 a.m. a 7:00 p.m. · Sábados de 7:00 a.m. a 12:00 m.',
-};
-
-/** Camping: mínimo de personas por grupo. Es un aviso, no un bloqueo: se confirma por WhatsApp. */
-export const CAMPING_MIN = 10;
 
 // ---------------- Restaurante ----------------
 export const MENU = {
@@ -321,11 +307,6 @@ export const FAQ = [
   { p: '¿Cómo reservo hospedaje o camping?', r: (HAY_PAGO_EN_LINEA ? 'Escríbenos por WhatsApp o usa el enlace de pago. ' : 'Escríbenos por WhatsApp. ') + 'Se confirma con el 50% de anticipo, comprobante de pago y copia del DPI del titular.' },
   { p: '¿Cómo puedo pagar?', r: HAY_PAGO_EN_LINEA ? 'Por transferencia o depósito (Banrural o BI) o con tarjeta mediante enlace de pago, sin recargo.' : 'Por transferencia o depósito (Banrural o BI). El pago con tarjeta estará disponible pronto.' },
   { p: '¿Hacen eventos y team building?', r: 'Sí. Los go karts y el gotcha son ideales para equipos de trabajo. Cotiza por WhatsApp.' },
-  { p: '¿Necesito reservar?', r: 'El ingreso del día no se reserva: llegas, pagas tu ingreso y listo. Se reserva el hospedaje, y también se puede apartar un área para un grupo, excepto en feriados y días festivos, cuando las áreas se ocupan por orden de llegada.' },
-  { p: '¿Cuánto cuesta el go kart?', r: 'Pista de terracería: Q25 por 2 vueltas. Pista de asfalto: Q50 por 4 minutos.' },
-  { p: '¿Qué incluye el gotcha?', r: 'Marcadora, gas, equipo de protección y acceso al campo. Q65 con 50 balas y Q100 con 120 balas.' },
-  { p: '¿Cuál es el horario de check-in y check-out?', r: 'Check-in a las 3:00 p.m. y check-out a las 12:00 m.' },
-  { p: '¿Cuál es el horario del gimnasio?', r: 'Lunes a viernes de 7:00 a.m. a 7:00 p.m. Sábados de 7:00 a.m. a 12:00 m.' },
 ];
 
 // ---------------- Cargos sueltos usados por el cotizador ----------------
@@ -389,25 +370,6 @@ export interface Testimonio {
   origen?: string; // por ejemplo: "Familia desde Zacapa", "Empresa"
 }
 export const TESTIMONIOS: Testimonio[] = [];
-
-// ---------------- Feriados 2027 (Guatemala) ----------------
-// PENDIENTE DE CONFIRMACIÓN: lista propuesta, aún no es definitiva.
-// En estas fechas no se aparta ningún área del parque: se ocupan por orden de llegada.
-// El hospedaje sí se reserva siempre.
-export const FERIADOS: { fecha: string; nombre: string }[] = [
-  { fecha: '2027-01-01', nombre: 'Año Nuevo' },
-  { fecha: '2027-03-25', nombre: 'Jueves Santo' },
-  { fecha: '2027-03-26', nombre: 'Viernes Santo' },
-  { fecha: '2027-03-27', nombre: 'Sábado Santo' },
-  { fecha: '2027-05-01', nombre: 'Día del Trabajo' },
-  { fecha: '2027-06-30', nombre: 'Día del Ejército' },
-  { fecha: '2027-09-15', nombre: 'Día de la Independencia' },
-  { fecha: '2027-10-20', nombre: 'Día de la Revolución' },
-  { fecha: '2027-11-01', nombre: 'Día de Todos los Santos' },
-  { fecha: '2027-12-24', nombre: 'Nochebuena (medio día)' },
-  { fecha: '2027-12-25', nombre: 'Navidad' },
-  { fecha: '2027-12-31', nombre: 'Fin de año (medio día)' },
-];
 
 export const q = (n: number) => `Q${n.toLocaleString('es-GT')}`;
 

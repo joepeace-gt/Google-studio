@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import { CAMPING_MIN, CHURRASQUERA, RECARGO_ALIMENTOS, precioDe, q, whatsappUrl } from '../data';
+import { CHURRASQUERA, RECARGO_ALIMENTOS, precioDe, q, whatsappUrl } from '../data';
 import { SectionTitle, Stepper } from './ui';
 
 interface Linea {
@@ -36,7 +36,6 @@ export default function Cotizador() {
   const n = (id: string) => (id === 'alimentos' ? (descorche ? cant.entradas ?? 0 : 0) : cant[id] ?? 0);
   const set = (id: string) => (v: number) => setCant((c) => ({ ...c, [id]: v }));
 
-  const avisoCamping = n('camping') >= 1 && n('camping') < CAMPING_MIN;
   const items = LINEAS.filter((l) => n(l.id) > 0).map((l) => ({ ...l, cantidad: n(l.id), subtotal: n(l.id) * l.precio }));
   const total = items.reduce((s, i) => s + i.subtotal, 0);
 
@@ -45,9 +44,7 @@ export default function Cotizador() {
       ? ''
       : `Hola, armé esta cotización en el sitio del Ecoparque Valle Escondido:\n` +
         items.map((i) => `• ${i.cantidad} ${i.unidad}: ${q(i.subtotal)}`).join('\n') +
-        `\nTotal estimado: ${q(total)}.` +
-        (avisoCamping ? `\nNota: el camping requiere un mínimo de ${CAMPING_MIN} personas; ¿me ayudan a confirmarlo?` : '') +
-        `\n¿Me ayudan a confirmarla?`;
+        `\nTotal estimado: ${q(total)}.\n¿Me ayudan a confirmarla?`;
 
   return (
     <section id="cotizador" className="bg-crema py-20 md:py-24">
@@ -90,11 +87,6 @@ export default function Cotizador() {
                   ),
                 )}
               </div>
-              {g === 'Alojamiento' && avisoCamping && (
-                <p role="status" className="mt-3 rounded-xl bg-aventura/20 px-4 py-3 font-semibold text-bosque">
-                  El camping requiere un mínimo de {CAMPING_MIN} personas. Lo confirmamos por WhatsApp.
-                </p>
-              )}
             </fieldset>
           ))}
         </div>
@@ -116,11 +108,6 @@ export default function Cotizador() {
                 </li>
               ))}
             </ul>
-          )}
-          {avisoCamping && (
-            <p role="status" className="mt-4 rounded-xl bg-white/15 px-4 py-3 text-base">
-              El camping requiere un mínimo de {CAMPING_MIN} personas.
-            </p>
           )}
           <p className="mt-5 flex items-baseline justify-between border-t border-white/30 pt-4 text-xl" aria-live="polite">
             <span>Total estimado</span>
