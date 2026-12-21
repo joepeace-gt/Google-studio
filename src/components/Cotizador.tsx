@@ -15,7 +15,7 @@ interface Linea {
 
 const LINEAS: Linea[] = [
   { id: 'entradas', label: 'Personas que ingresan', hint: 'Adultos y niños de 5 a 12 años', precio: precioDe('ingreso-general'), grupo: 'Entrada', unidad: 'entradas' },
-  { id: 'alimentos', label: 'Con alimentos propios', hint: `Recargo de ${q(RECARGO_ALIMENTOS)} por persona`, precio: RECARGO_ALIMENTOS, grupo: 'Entrada', unidad: 'personas con alimentos propios' },
+  { id: 'alimentos', label: 'Con descorche de alimentos', hint: `Recargo de ${q(RECARGO_ALIMENTOS)} por persona`, precio: RECARGO_ALIMENTOS, grupo: 'Entrada', unidad: 'personas con alimentos propios' },
   { id: 'mascotas', label: 'Mascotas', hint: 'Solo raza pequeña y con correa', precio: precioDe('ingreso-mascota'), grupo: 'Entrada', unidad: 'mascotas' },
   { id: 'churrasquera', label: 'Churrasquera alquilada', hint: 'Si no traes la tuya', precio: CHURRASQUERA, grupo: 'Entrada', unidad: 'churrasqueras' },
   { id: 'kart-tierra', label: 'Go kart · terracería', hint: '2 vueltas', precio: precioDe('kart-tierra'), grupo: 'Aventura', unidad: 'go kart de terracería' },
@@ -31,7 +31,9 @@ const GRUPOS = ['Entrada', 'Aventura', 'Alojamiento'] as const;
 
 export default function Cotizador() {
   const [cant, setCant] = useState<Record<string, number>>({ entradas: 4 });
-  const n = (id: string) => cant[id] ?? 0;
+  // El descorche aplica a todo el grupo: quien entra con alimentos puede compartirlos con los demás.
+  const [descorche, setDescorche] = useState(false);
+  const n = (id: string) => (id === 'alimentos' ? (descorche ? cant.entradas ?? 0 : 0) : cant[id] ?? 0);
   const set = (id: string) => (v: number) => setCant((c) => ({ ...c, [id]: v }));
 
   const items = LINEAS.filter((l) => n(l.id) > 0).map((l) => ({ ...l, cantidad: n(l.id), subtotal: n(l.id) * l.precio }));
@@ -55,7 +57,24 @@ export default function Cotizador() {
             <fieldset key={g} className="min-w-0 rounded-2xl bg-white p-5 sm:p-6">
               <legend className="px-2 font-display text-2xl text-bosque">{g}</legend>
               <div className="divide-y divide-bosque/15">
-                {LINEAS.filter((l) => l.grupo === g).map((l) => (
+                {LINEAS.filter((l) => l.grupo === g).map((l) =>
+                  l.id === 'alimentos' ? (
+                    <label key={l.id} htmlFor={`c-${l.id}`} className="flex cursor-pointer items-start justify-between gap-4 py-3">
+                      <span className="min-w-0">
+                        <span className="block font-semibold">{l.label}</span>
+                        <span className="block text-base text-suave">
+                          Aplica a todas las personas del grupo: la entrada sube a {q(precioDe('ingreso-alimentos'))} por persona ({q(precioDe('ingreso-general'))} + {q(RECARGO_ALIMENTOS)}). No se puede aplicar solo a una parte del grupo, porque quien ingresa alimentos puede compartirlos con los demás.
+                        </span>
+                      </span>
+                      <input
+                        id={`c-${l.id}`}
+                        type="checkbox"
+                        checked={descorche}
+                        onChange={(e) => setDescorche(e.target.checked)}
+                        className="mt-1 size-7 shrink-0 cursor-pointer accent-bosque"
+                      />
+                    </label>
+                  ) : (
                   <Stepper
                     key={l.id}
                     id={`c-${l.id}`}
@@ -63,9 +82,10 @@ export default function Cotizador() {
                     hint={`${l.hint} · ${q(l.precio)}`}
                     value={n(l.id)}
                     onChange={set(l.id)}
-                    max={l.id === 'alimentos' ? n('entradas') : 99}
+                    max={99}
                   />
-                ))}
+                  ),
+                )}
               </div>
             </fieldset>
           ))}
