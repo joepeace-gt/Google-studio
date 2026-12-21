@@ -16,7 +16,7 @@ Sitio oficial del parque. Reemplaza el sitio anterior (Squarespace) y la depende
 Aventura y descanso en un solo lugar: piscinas, go karts, gotcha y lanchitas, con hospedaje y camping dentro del parque y un gimnasio (EcoFit). Entrada accesible de Q35 para toda la familia. Sin mascota ni personaje: las protagonistas son las actividades y las fotos reales del parque.
 
 ## Operating Context
-- Horario: todos los días, 9:30 a.m. a 6:30 p.m.
+- Horario: todos los días, 9:30 a.m. a 6:00 p.m.
 - Contacto principal: WhatsApp (3100 5151 por ahora; el número oficial está por confirmar, el sitio anterior mostraba 4149-9806).
 - Reservas de hospedaje: anticipo del 50%, comprobante de pago y copia del DPI del titular. Check-in 3:00 p.m., check-out 12:00 m.
 - Pagos: depósito o transferencia (Banrural y BI, cuentas publicadas con autorización del dueño) y tarjeta sin recargo mediante un enlace de pago por producto (los enlaces aún no se han entregado).

@@ -14,7 +14,7 @@ const TEMAS: { id: string; boton: string; claves: RegExp; respuesta: string }[] 
     id: 'horario',
     boton: 'Horario',
     claves: /horario|hora|abren|abierto|cierran|festivo|feriado|domingo/,
-    respuesta: `Abrimos de 9:30 a.m. a 6:30 p.m. ${INFO.diasAbierto}`,
+    respuesta: `Abrimos de 9:30 a.m. a 6:00 p.m. ${INFO.diasAbierto}`,
   },
   {
     id: 'precios',
@@ -26,7 +26,7 @@ const TEMAS: { id: string; boton: string; claves: RegExp; respuesta: string }[] 
     id: 'comida',
     boton: 'Llevar comida',
     claves: /comida|alimento|churrasc|llevar|comer|bebida|cerveza|licor/,
-    respuesta: `Puedes traer tus alimentos con un recargo de ${q(RECARGO_ALIMENTOS)} por persona (la entrada queda en ${q(precioDe('ingreso-alimentos'))}). Trae tu churrasquera o alquila una por ${q(CHURRASQUERA)}. No se permite el ingreso de bebidas.`,
+    respuesta: `Puedes traer tus alimentos con un recargo de ${q(RECARGO_ALIMENTOS)} por persona (la entrada queda en ${q(precioDe('ingreso-alimentos'))}). El recargo aplica a todo el grupo. Trae tu churrasquera o alquila una por ${q(CHURRASQUERA)}. No se permite el ingreso de bebidas.`,
   },
   {
     id: 'mascotas',

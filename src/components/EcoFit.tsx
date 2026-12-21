@@ -1,5 +1,6 @@
 import React from 'react';
-import { GYM, IMG, whatsappUrl } from '../data';
+import { Clock } from 'lucide-react';
+import { GYM, GYM_INFO, IMG, whatsappUrl } from '../data';
 import { Button, SectionTitle } from './ui';
 
 export default function EcoFit() {
@@ -8,6 +9,21 @@ export default function EcoFit() {
       <SectionTitle title="Gimnasio EcoFit" dark>
         Salud, deporte y recreación al aire libre, junto a la naturaleza.
       </SectionTitle>
+      <div className="mx-auto mb-12 max-w-6xl px-5 sm:px-8">
+        <p className="font-display text-3xl text-aventura md:text-4xl">{GYM_INFO.gancho}</p>
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {GYM_INFO.cifras.map((c) => (
+            <li key={c.etiqueta} className="rounded-2xl bg-white/10 p-5">
+              <span className="nums block font-display text-5xl">{c.valor}</span>
+              <span className="mt-1 block text-lg text-white/90">{c.etiqueta}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 flex items-start gap-2 text-lg">
+          <Clock aria-hidden className="mt-1 size-5 shrink-0 text-aventura" />
+          <span>{GYM_INFO.horario}</span>
+        </p>
+      </div>
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <img

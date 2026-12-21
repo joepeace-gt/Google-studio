@@ -70,10 +70,13 @@ export default function Hero() {
             Cómo llegar
           </Button>
         </div>
+        <p className="rise mt-4 max-w-xl text-lg text-white" style={{ '--i': 2 } as React.CSSProperties}>
+          No necesitas reservar: llegas, pagas tu ingreso y listo.
+        </p>
         <ul className="rise mt-10 flex flex-wrap gap-x-8 gap-y-3 text-base text-white" style={{ '--i': 3 } as React.CSSProperties}>
           <li className="flex items-center gap-2">
             <Clock aria-hidden className="size-5 text-aventura" />
-            Todos los días, 9:30 a.m. a 6:30 p.m.
+            Todos los días, 9:30 a.m. a 6:00 p.m.
           </li>
           <li className="flex items-center gap-2">
             <Ticket aria-hidden className="size-5 text-aventura" />
