@@ -11,7 +11,8 @@ export default function Hospedaje() {
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <img
-          src={IMG.alojamiento}
+          {...IMG.alojamiento}
+          sizes="(min-width: 1024px) 450px, 100vw"
           alt="Alojamiento del Ecoparque Valle Escondido"
           loading="lazy"
           width={800}

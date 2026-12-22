@@ -25,7 +25,7 @@ export default function Galeria() {
       <SectionTitle title="Galería">Así se vive un día en el Ecoparque. Toca una foto para verla grande.</SectionTitle>
       <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 sm:px-8 md:grid-cols-3 md:gap-5">
         {GALERIA.map((g, i) => (
-          <li key={g.src}>
+          <li key={g.foto.src}>
             <button
               type="button"
               className="zoom block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-bosque/10"
@@ -35,7 +35,7 @@ export default function Galeria() {
                 setAbierta(i);
               }}
             >
-              <img src={g.src} alt={g.alt} loading="lazy" decoding="async" className="size-full object-cover" />
+              <img {...g.foto} sizes="(min-width: 768px) 360px, 50vw" alt={g.alt} loading="lazy" decoding="async" className="size-full object-cover" />
             </button>
           </li>
         ))}
@@ -51,7 +51,7 @@ export default function Galeria() {
         {abierta !== null && (
           <figure className="relative">
             <img
-              src={GALERIA[abierta].src}
+              src={GALERIA[abierta].foto.src}
               alt={GALERIA[abierta].alt}
               className="max-h-[80vh] w-full rounded-2xl object-contain"
             />

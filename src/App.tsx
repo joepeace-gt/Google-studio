@@ -48,7 +48,7 @@ export default function App() {
       <Chatbot />
 
       {/* Barra fija en teléfono: las dos acciones que más se usan */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-bosque/10 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-bosque/10 bg-white/95 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] backdrop-blur lg:hidden">
         <a
           href={INFO.waze}
           target="_blank"

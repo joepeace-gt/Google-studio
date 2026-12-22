@@ -24,14 +24,14 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-bosque text-white">
+    <header className="seguro fixed inset-x-0 top-0 z-50 bg-bosque text-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#inicio" className="min-w-0 py-3 font-display text-[min(1.5rem,6vw)] leading-none">
           Valle <span className="text-aventura">Escondido</span>
         </a>
-        <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-1 xl:flex">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="flex min-h-11 items-center rounded-full px-4 text-sm hover:bg-white/10">
+            <a key={l.href} href={l.href} className="flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-sm hover:bg-white/10">
               {l.label}
             </a>
           ))}
@@ -47,7 +47,7 @@ export default function Header() {
             WhatsApp
           </a>
           <button
-            className="press grid size-11 place-items-center rounded-full hover:bg-white/10 lg:hidden"
+            className="press grid size-11 place-items-center rounded-full hover:bg-white/10 xl:hidden"
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={open}
             aria-controls="menu-movil"
@@ -58,7 +58,7 @@ export default function Header() {
         </div>
       </div>
       {open && (
-        <nav id="menu-movil" aria-label="Principal" className="border-t border-white/10 bg-bosque px-2 pb-3 lg:hidden">
+        <nav id="menu-movil" aria-label="Principal" className="border-t border-white/10 bg-bosque px-2 pb-3 xl:hidden">
           {LINKS.map((l) => (
             <a
               key={l.href}

@@ -10,7 +10,8 @@ export default function EcoFit() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <img
-            src={IMG.gimnasio}
+            {...IMG.gimnasio}
+            sizes="(min-width: 1024px) 350px, 100vw"
             alt="Gimnasio EcoFit"
             loading="lazy"
             width={600}

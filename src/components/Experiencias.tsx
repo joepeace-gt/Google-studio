@@ -31,7 +31,8 @@ export default function Experiencias() {
             }`}
           >
             <img
-              src={e.imagen}
+              {...e.imagen}
+              sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
               alt=""
               loading="lazy"
               className="absolute inset-0 -z-10 size-full object-cover"

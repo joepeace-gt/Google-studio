@@ -92,6 +92,15 @@ footer :focus-visible { outline-color: #fff; }
 
 a, button { touch-action: manipulation; }
 
+/* Mantener presionado un botón no selecciona su texto */
+button { user-select: none; -webkit-user-select: none; }
+
+/* Teléfono acostado: el contenido no queda debajo de la muesca de la cámara */
+body, .seguro {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
 .nums { font-variant-numeric: tabular-nums; }
 
 /* Presión de botones: respuesta inmediata al tocar */

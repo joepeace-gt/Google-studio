@@ -27,19 +27,26 @@ export const VIDEO = {
   spotPoster: '/video/spot-poster.jpg',
 };
 
-// Fotos provisionales tomadas del sitio actual del parque.
-// Reemplazar por archivos propios en /public/img cuando estén listos.
-const CDN = 'https://images.squarespace-cdn.com/content/v1/60d2fd23f1e6d703f31e8138';
+// Fotos provisionales tomadas del sitio anterior, ya alojadas en public/img.
+// Para cambiar una: reemplazar nombre.webp y nombre-640.webp, y ajustar aquí el ancho del archivo grande.
+interface Foto {
+  src: string;
+  srcSet: string;
+}
+const foto = (nombre: string, ancho: number): Foto => ({
+  src: `/img/${nombre}.webp`,
+  srcSet: `/img/${nombre}-640.webp 640w, /img/${nombre}.webp ${ancho}w`,
+});
 export const IMG = {
-  piscinas: `${CDN}/7043b596-563f-4641-a17e-aa42a726f270/IMG_7354.JPG`,
-  karts: `${CDN}/4a4b0672-df7c-4f4f-9fe9-98c1f31b65ab/3-karts-home-slide-mobile_933A7CBF-5056-A36A-08F88C2223BE9667-933a7b765056a36_933a84dd-5056-a36a-089c410467ea6e62.jpg`,
-  gotcha: `${CDN}/d3d9a6ed-ca83-4cdd-b399-e92135a0ca43/H-25.jpg`,
-  lanchitas: `${CDN}/0deea116-ffcf-4d6e-af84-a00c05e74047/IMG_7347.png`,
-  areasVerdes: `${CDN}/229636ce-7dc4-4828-a2a8-087ac3735dae/2020-09-11+17.08.07.jpeg`,
-  gimnasio: `${CDN}/5d8b33ee-b228-4cad-8c59-917bd8442df7/b3501a34-ecea-4a8b-9b92-8391ab310717.jpeg`,
-  alojamiento: `${CDN}/c901673f-803d-48e4-9a2e-87ecd446767a/467179451_1064376712129181_7348164863965339944_n.jpg`,
-  aquaZumba: `${CDN}/2db3696f-0497-4579-b0b1-e048f3e7424b/3.png`,
-  grupoPiscina: `${CDN}/d6cc75be-aea2-4d25-8ac3-8796ebe52315/H-123.jpg`,
+  piscinas: foto('piscinas', 960),
+  karts: foto('karts', 704),
+  gotcha: foto('gotcha', 1400),
+  lanchitas: foto('lanchitas', 1070),
+  areasVerdes: foto('areasVerdes', 1400),
+  gimnasio: foto('gimnasio', 940),
+  alojamiento: foto('alojamiento', 1080),
+  aquaZumba: foto('aquaZumba', 1200),
+  grupoPiscina: foto('grupoPiscina', 1400),
 };
 
 export interface Producto {
@@ -58,7 +65,7 @@ interface Experiencia {
   id: string;
   titulo: string;
   texto: string;
-  imagen: string;
+  imagen: Foto;
   precio: string; // texto corto con el precio o "Incluida en la entrada"
 }
 
@@ -347,16 +354,16 @@ export const PAQUETES = [
 ];
 
 // ---------------- Galería ----------------
-export const GALERIA: { src: string; alt: string }[] = [
-  { src: IMG.piscinas, alt: 'Piscinas y toboganes del Ecoparque' },
-  { src: IMG.karts, alt: 'Go karts en la pista del parque' },
-  { src: IMG.gotcha, alt: 'Campo de gotcha' },
-  { src: IMG.lanchitas, alt: 'Lanchitas en la laguna del parque' },
-  { src: IMG.areasVerdes, alt: 'Áreas verdes y zonas de descanso' },
-  { src: IMG.alojamiento, alt: 'Alojamiento del Ecoparque' },
-  { src: IMG.aquaZumba, alt: 'Clase de aqua zumba en la piscina' },
-  { src: IMG.gimnasio, alt: 'Gimnasio EcoFit' },
-  { src: IMG.grupoPiscina, alt: 'Grupo disfrutando de la piscina' },
+export const GALERIA: { foto: Foto; alt: string }[] = [
+  { foto: IMG.piscinas, alt: 'Piscinas y toboganes del Ecoparque' },
+  { foto: IMG.karts, alt: 'Go karts en la pista del parque' },
+  { foto: IMG.gotcha, alt: 'Campo de gotcha' },
+  { foto: IMG.lanchitas, alt: 'Lanchitas en la laguna del parque' },
+  { foto: IMG.areasVerdes, alt: 'Áreas verdes y zonas de descanso' },
+  { foto: IMG.alojamiento, alt: 'Alojamiento del Ecoparque' },
+  { foto: IMG.aquaZumba, alt: 'Clase de aqua zumba en la piscina' },
+  { foto: IMG.gimnasio, alt: 'Gimnasio EcoFit' },
+  { foto: IMG.grupoPiscina, alt: 'Grupo disfrutando de la piscina' },
 ];
 
 // ---------------- Testimonios ----------------
