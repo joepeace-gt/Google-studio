@@ -1,4 +1,3 @@
-import React from 'react';
 import { MENU, q } from '../data';
 import { SectionTitle } from './ui';
 

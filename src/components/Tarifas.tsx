@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Ban } from 'lucide-react';
 import { AVENTURA, HAY_PAGO_EN_LINEA, INGRESOS } from '../data';
 import { ProductCard, SectionTitle } from './ui';

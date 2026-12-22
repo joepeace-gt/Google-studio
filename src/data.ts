@@ -4,7 +4,6 @@
 // ============================================================
 
 export const INFO = {
-  nombre: 'Ecoparque Valle Escondido',
   ubicacion: 'Km. 141 ruta al Atlántico, Huité, Zacapa, Guatemala',
   horario: 'Todos los días · 9:30 a.m. a 6:00 p.m.',
   diasAbierto: 'Lunes a domingo, los 365 días del año, incluidos los días festivos.',
@@ -19,7 +18,7 @@ export const INFO = {
   checkOut: '12:00 m.',
 };
 
-/** Video de portada. Colocar el archivo en public/video/hero.mp4 (y opcional hero.webm). */
+/** Video de portada (hero) y spot completo. Los archivos están en public/video. */
 export const VIDEO = {
   mp4: '/video/hero.mp4',
   webm: '/video/hero.webm',
@@ -32,7 +31,6 @@ export const VIDEO = {
 // Reemplazar por archivos propios en /public/img cuando estén listos.
 const CDN = 'https://images.squarespace-cdn.com/content/v1/60d2fd23f1e6d703f31e8138';
 export const IMG = {
-  hero: `${CDN}/e8c5358d-2fd9-401d-a5c0-9cf10343cef6/H-70.jpeg`,
   piscinas: `${CDN}/7043b596-563f-4641-a17e-aa42a726f270/IMG_7354.JPG`,
   karts: `${CDN}/4a4b0672-df7c-4f4f-9fe9-98c1f31b65ab/3-karts-home-slide-mobile_933A7CBF-5056-A36A-08F88C2223BE9667-933a7b765056a36_933a84dd-5056-a36a-089c410467ea6e62.jpg`,
   gotcha: `${CDN}/d3d9a6ed-ca83-4cdd-b399-e92135a0ca43/H-25.jpg`,
@@ -56,7 +54,7 @@ export interface Producto {
 }
 
 // ---------------- Atracciones ----------------
-export interface Experiencia {
+interface Experiencia {
   id: string;
   titulo: string;
   texto: string;
@@ -207,7 +205,7 @@ export const HOSPEDAJE: Producto[] = [
 ];
 
 // ---------------- EcoFit Gym ----------------
-export interface PlanGym {
+interface PlanGym {
   grupo: string;
   items: { nombre: string; precio: string; nota?: string }[];
   nota?: string;
@@ -364,7 +362,7 @@ export const GALERIA: { src: string; alt: string }[] = [
 // ---------------- Testimonios ----------------
 // Solo se muestran los que el parque entregue con permiso de quien los escribió.
 // Mientras la lista esté vacía, la sección no aparece en el sitio.
-export interface Testimonio {
+interface Testimonio {
   nombre: string;
   texto: string;
   origen?: string; // por ejemplo: "Familia desde Zacapa", "Empresa"

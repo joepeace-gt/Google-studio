@@ -1,4 +1,3 @@
-import React from 'react';
 import { VIDEO } from '../data';
 import { SectionTitle } from './ui';
 

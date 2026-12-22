@@ -1,4 +1,3 @@
-import React from 'react';
 import { GYM, IMG, whatsappUrl } from '../data';
 import { Button, SectionTitle } from './ui';
 

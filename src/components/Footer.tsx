@@ -1,4 +1,3 @@
-import React from 'react';
 import { INFO, whatsappUrl } from '../data';
 
 export default function Footer() {
@@ -21,26 +20,22 @@ export default function Footer() {
           >
             Facebook
           </a>
-          {INFO.instagram && (
-            <a
-              className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura"
-              href={INFO.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-          )}
-          {INFO.tiktok && (
-            <a
-              className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura"
-              href={INFO.tiktok}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              TikTok
-            </a>
-          )}
+          <a
+            className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura"
+            href={INFO.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <a
+            className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura"
+            href={INFO.tiktok}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TikTok
+          </a>
           <a className="flex min-h-11 items-center underline underline-offset-4 hover:text-aventura" href={whatsappUrl('Hola, quiero información del Ecoparque Valle Escondido.')} target="_blank" rel="noopener noreferrer">WhatsApp {INFO.telefonoVisible}</a>
         </div>
       </div>

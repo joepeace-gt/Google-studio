@@ -1,4 +1,3 @@
-import React from 'react';
 import { MessageCircle, Navigation } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';

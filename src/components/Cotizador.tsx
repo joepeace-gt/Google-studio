@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { CHURRASQUERA, RECARGO_ALIMENTOS, precioDe, q, whatsappUrl } from '../data';
 import { SectionTitle, Stepper } from './ui';
@@ -6,7 +6,7 @@ import { SectionTitle, Stepper } from './ui';
 interface Linea {
   id: string;
   label: string;
-  hint: string;
+  hint?: string;
   precio: number;
   grupo: 'Entrada' | 'Aventura' | 'Alojamiento';
   /** Texto del resumen: cómo se llama una unidad */
@@ -15,7 +15,7 @@ interface Linea {
 
 const LINEAS: Linea[] = [
   { id: 'entradas', label: 'Personas que ingresan', hint: 'Adultos y niños de 5 a 12 años', precio: precioDe('ingreso-general'), grupo: 'Entrada', unidad: 'entradas' },
-  { id: 'alimentos', label: 'Con descorche de alimentos', hint: `Recargo de ${q(RECARGO_ALIMENTOS)} por persona`, precio: RECARGO_ALIMENTOS, grupo: 'Entrada', unidad: 'personas con alimentos propios' },
+  { id: 'alimentos', label: 'Con descorche de alimentos', precio: RECARGO_ALIMENTOS, grupo: 'Entrada', unidad: 'personas con alimentos propios' },
   { id: 'mascotas', label: 'Mascotas', hint: 'Solo raza pequeña y con correa', precio: precioDe('ingreso-mascota'), grupo: 'Entrada', unidad: 'mascotas' },
   { id: 'churrasquera', label: 'Churrasquera alquilada', hint: 'Si no traes la tuya', precio: CHURRASQUERA, grupo: 'Entrada', unidad: 'churrasqueras' },
   { id: 'kart-tierra', label: 'Go kart · terracería', hint: '2 vueltas', precio: precioDe('kart-tierra'), grupo: 'Aventura', unidad: 'go kart de terracería' },
@@ -82,7 +82,6 @@ export default function Cotizador() {
                     hint={`${l.hint} · ${q(l.precio)}`}
                     value={n(l.id)}
                     onChange={set(l.id)}
-                    max={99}
                   />
                   ),
                 )}

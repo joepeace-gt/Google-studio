@@ -1,4 +1,3 @@
-import React from 'react';
 import { TESTIMONIOS } from '../data';
 import { SectionTitle } from './ui';
 

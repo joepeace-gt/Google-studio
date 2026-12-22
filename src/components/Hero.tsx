@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Clock, MapPin, Pause, Play, Ticket } from 'lucide-react';
-import { IMG, VIDEO } from '../data';
+import { VIDEO } from '../data';
 import { Button } from './ui';
 
 export default function Hero() {
@@ -20,11 +20,10 @@ export default function Hero() {
       setPlaying(false);
     }
   };
-  const poster = VIDEO.poster || IMG.piscinas;
   return (
     <section id="inicio" className="on-dark relative flex min-h-[85svh] items-end overflow-hidden bg-bosque text-white">
       <img
-        src={poster}
+        src={VIDEO.poster}
         alt=""
         fetchPriority="high"
         className="absolute inset-0 size-full object-cover object-[50%_35%]"
@@ -38,7 +37,7 @@ export default function Hero() {
           loop
           playsInline
           preload="metadata"
-          poster={poster}
+          poster={VIDEO.poster}
           aria-hidden
         >
           <source src={VIDEO.webm} type="video/webm" />

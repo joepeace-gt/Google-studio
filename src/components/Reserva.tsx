@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import { INFO, whatsappUrl } from '../data';
 import { SectionTitle, Stepper } from './ui';

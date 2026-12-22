@@ -26,7 +26,7 @@ Aventura y descanso en un solo lugar: piscinas, go karts, gotcha y lanchitas, co
 - Sitio estático (Vite, React, TypeScript, Tailwind v4); se puede alojar en Vercel, GitHub Pages o Cloudflare Pages.
 - Cada producto tiene `payUrl`. Si está vacío, el botón abre WhatsApp con el pedido y dice "Pedir por WhatsApp", nunca "Pagar en línea".
 - Prohibido el ingreso de bebidas de cualquier tipo. Alimentos propios: recargo de Q15 por persona. Mascotas: solo raza pequeña y con correa, Q15.
-- Por confirmar: WhatsApp oficial, Instagram, titular de las cuentas, fotos propias y video de portada. La afirmación "la única pista de asfalto del oriente" no está verificada y se retiró.
+- Por confirmar: titular y tipo de las cuentas, y fotos propias. La afirmación "la única pista de asfalto del oriente" no está verificada y se retiró.
 
 ## Brand Commitments
 Nombre: Ecoparque Valle Escondido. Tono cercano y claro, en español de Guatemala, con precios en quetzales. Verde bosque y naranja de aventura como colores de marca.

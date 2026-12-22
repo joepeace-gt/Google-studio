@@ -1,4 +1,3 @@
-import React from 'react';
 import { Check, CreditCard } from 'lucide-react';
 import { HAY_PAGO_EN_LINEA, HOSPEDAJE, IMG, INFO, PAGOS, q, whatsappUrl } from '../data';
 import { Button, SectionTitle } from './ui';

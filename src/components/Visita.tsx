@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Clock, MapPin, MessageCircle, Navigation, Phone, Plus } from 'lucide-react';
 import { FAQ, INFO, NORMAS, whatsappUrl } from '../data';
 import { Button, SectionTitle } from './ui';

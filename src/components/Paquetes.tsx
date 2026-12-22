@@ -1,4 +1,3 @@
-import React from 'react';
 import { Check } from 'lucide-react';
 import { PAQUETES } from '../data';
 import { Button, SectionTitle } from './ui';
