@@ -1,13 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ecoparque Valle Escondido | Huité, Zacapa</title>
+    <meta name="description" content="Piscinas, go karts, gotcha, lanchitas, hospedaje y camping en Huité, Zacapa. Abierto todos los días de 9:30 a.m. a 6:00 p.m." />
+    <meta name="theme-color" content="#0f3d2e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:title" content="Ecoparque Valle Escondido | Huité, Zacapa" />
+    <meta property="og:description" content="Piscinas, go karts, gotcha, lanchitas, hospedaje y camping. Abierto todos los días de 9:30 a.m. a 6:00 p.m." />
+    <meta property="og:site_name" content="Ecoparque Valle Escondido" />
+    <meta property="og:image" content="%SITIO%/img/compartir.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Visitante bajando por un tobogán hacia la piscina del Ecoparque" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TouristAttraction",
+        "name": "Ecoparque Valle Escondido",
+        "image": "%SITIO%/img/compartir.jpg",
+        "telephone": "+502 4149-9806",
+        "sameAs": [
+          "https://www.facebook.com/valleescondidohuite/",
+          "https://www.instagram.com/ecoparquevalleescondido/",
+          "https://www.tiktok.com/@valleescondido.club"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Km. 141 ruta al Atlántico",
+          "addressLocality": "Huité",
+          "addressRegion": "Zacapa",
+          "addressCountry": "GT"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "09:30",
+          "closes": "18:00"
+        },
+        "priceRange": "Q35 entrada"
+      }
+    </script>
+    <link rel="preload" href="/fonts/lilita-one-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lexend-deca-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lexend-deca-600.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
